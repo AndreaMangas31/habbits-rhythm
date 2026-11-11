@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flowhabit
 
-## Getting Started
+Tracker de hábitos pensado como proyecto de portfolio: onboarding, rachas, calendario e insights, con una arquitectura de front lista para enchufar un backend. El nombre del repo es `habbits-rhythm`; el de la app en la UI es **Flowhabit**.
 
-First, run the development server:
+Hoy no hay servidor: las llamadas pasan por un cliente `fetchJSON` que, por defecto, resuelve todo con un store mock en `localStorage`.
+
+## Qué hace
+
+- Onboarding (bienvenida, elección de hábitos y confirmación) o salto al dashboard si ya está completado.
+- Dashboard: hábitos de hoy, anillo de progreso semanal, heatmap de constancia, tendencia de 30 días y objetivos activos. Puedes marcar el check-in del día.
+- Listado de hábitos, alta de uno nuevo y ficha de un hábito (detalle, rachas, notas).
+- Páginas de calendario, objetivos, insights, estadísticas y ajustes.
+- En Ajustes puedes **reiniciar el demo**: borra el onboarding y vuelve a generar el historial local.
+
+La interfaz está en español. Los datos se guardan en el navegador con las claves `flowhabit:habits`, `flowhabit:checkins`, `flowhabit:notes` y `flowhabit:initialized`.
+
+## Stack
+
+- Next.js 16.2.10 (App Router), React 19.2.4, TypeScript
+- Tailwind CSS 4, Mantine 9 (`@mantine/core`, `@mantine/dates`, `@mantine/hooks`)
+- Recharts 3, Framer Motion, date-fns, Geist, Tabler Icons, clsx
+
+Scripts en `package.json`: `dev`, `build`, `start`, `lint`.
+
+## Cómo ejecutarlo en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+También valen `yarn dev`, `pnpm dev` o `bun dev`. Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Variable de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Para qué |
+| --- | --- |
+| `NEXT_PUBLIC_USE_MOCK` | El mock está activo salvo que valga exactamente `false`. En ese caso `fetchJSON` llama de verdad a las rutas `/api/...` definidas en `src/shared/routes.ts`. En el repo no hay implementación de esas rutas de servidor. |
 
-## Learn More
+No hace falta ningún `.env` para el modo demo.
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+habbits-rhythm/
+├── src/app/
+│   ├── page.tsx                 # redirige a /onboarding o /dashboard
+│   ├── (onboarding)/onboarding/
+│   └── (app)/                   # dashboard, habits, calendar, goals, insights, stats, settings
+├── src/features/                # dashboard, habits, habit-detail, onboarding (+ hooks y mocks)
+├── src/components/              # habit, calendar, charts, layout, onboarding, ui
+├── src/lib/
+│   ├── http/                    # fetchJSON y resolve-mock
+│   ├── mock/store.ts            # mutaciones del demo
+│   └── storage/                 # localStorage
+├── src/shared/routes.ts         # catálogo de endpoints
+└── package.json
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estado
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Frontend de portfolio con datos mock y persistencia local. El layout todavía tiene un TODO para una página `not-found` cuando los flujos principales estén cerrados. El README que había era la plantilla de `create-next-app`.
