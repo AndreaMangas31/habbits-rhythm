@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { IconPlus } from "@tabler/icons-react";
+import { IconPlant2, IconPlus } from "@tabler/icons-react";
 import { HabitCard } from "@/components/habit";
-import { Card, Skeleton } from "@/components/ui";
+import { Button, Card, Skeleton } from "@/components/ui";
 import { useHabits } from "@/features/habits";
 
 export default function HabitsPage() {
-  const { items, loading, toggleToday } = useHabits();
+  const { items, loading, error, refresh, toggleToday } = useHabits();
 
   return (
     <div className="space-y-5 px-4 py-5 sm:px-6 lg:px-8">
@@ -29,11 +29,28 @@ export default function HabitsPage() {
 
       {loading ? (
         <Skeleton className="h-64 rounded-3xl" lines={6} />
+      ) : error && items.length === 0 ? (
+        <Card padding="lg" className="space-y-4 border border-foreground/5 text-center">
+          <p role="alert" className="text-sm text-muted">{error}</p>
+          <Button onClick={() => void refresh()}>Reintentar</Button>
+        </Card>
+      ) : items.length === 0 ? (
+        <Card padding="lg" className="flex flex-col items-center gap-3 border border-foreground/5 py-10 text-center">
+          <span className="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
+            <IconPlant2 size={28} aria-hidden />
+          </span>
+          <h3 className="text-lg font-semibold">Todavía no tienes hábitos</h3>
+          <p className="max-w-sm text-sm text-muted">Crea tu primer hábito y empieza a construir tu rutina a tu ritmo.</p>
+          <Link href="/habits/new" className="mt-2 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-primary/90">
+            <IconPlus size={18} aria-hidden /> Crear hábito
+          </Link>
+        </Card>
       ) : (
         <Card
           padding="lg"
           className="space-y-3 border border-foreground/5 shadow-card"
         >
+          {error && <p role="alert" className="text-sm text-muted">{error}</p>}
           {items.map((item) =>
             item.scheduledToday ? (
               <HabitCard
