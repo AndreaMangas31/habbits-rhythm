@@ -12,11 +12,11 @@ import {
 import { cn } from "@/lib/utils/cn";
 
 const items = [
-  { href: "/dashboard", label: "Inicio", icon: IconHome2 },
-  { href: "/habits", label: "Hábitos", icon: IconListCheck },
-  { href: "/habits/new", label: "Añadir", icon: IconPlus, primary: true },
-  { href: "/stats", label: "Progreso", icon: IconChartBar },
-  { href: "/settings", label: "Ajustes", icon: IconSettings },
+  { href: "/dashboard", label: "Home", icon: IconHome2 },
+  { href: "/habits", label: "Habits", icon: IconListCheck },
+  { href: "/habits/new", label: "Add", icon: IconPlus, primary: true },
+  { href: "/stats", label: "Progress", icon: IconChartBar },
+  { href: "/settings", label: "Settings", icon: IconSettings },
 ] as const;
 
 export function BottomNav() {

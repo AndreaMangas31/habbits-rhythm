@@ -26,9 +26,7 @@ export function useDashboard() {
       } catch (err) {
         if (!cancelled) {
           setError(
-            err instanceof Error
-              ? err.message
-              : "No se pudo cargar el dashboard",
+            err instanceof Error ? err.message : "Couldn't load the dashboard",
           );
         }
       } finally {
@@ -52,7 +50,7 @@ export function useDashboard() {
       setError(null);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "No se pudo cargar el dashboard",
+        err instanceof Error ? err.message : "Couldn't load the dashboard",
       );
     }
   }, []);
@@ -69,7 +67,7 @@ export function useDashboard() {
       setData(summary);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "No se pudo actualizar el hábito",
+        err instanceof Error ? err.message : "Couldn't update the habit",
       );
     } finally {
       setPendingId(null);

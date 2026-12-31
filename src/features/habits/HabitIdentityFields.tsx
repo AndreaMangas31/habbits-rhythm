@@ -9,20 +9,20 @@ import type { HabitColorToken } from "@/types/habit";
 import { colors } from "./routine";
 
 const icons = [
-  ["IconPlant2", "Brote"],
-  ["IconBook", "Lectura"],
-  ["IconRun", "Deporte"],
-  ["IconBottle", "Agua"],
-  ["IconBrain", "Meditación"],
-  ["IconMoon", "Descanso"],
-  ["IconHeart", "Bienestar"],
-  ["IconWalk", "Paseo"],
-  ["IconBarbell", "Gimnasio"],
-  ["IconWriting", "Escritura"],
-  ["IconSchool", "Estudio"],
-  ["IconSalad", "Alimentación"],
-  ["IconMusic", "Música"],
-  ["IconBrush", "Arte"],
+  ["IconPlant2", "Sprout"],
+  ["IconBook", "Reading"],
+  ["IconRun", "Exercise"],
+  ["IconBottle", "Water"],
+  ["IconBrain", "Meditation"],
+  ["IconMoon", "Rest"],
+  ["IconHeart", "Wellbeing"],
+  ["IconWalk", "Walk"],
+  ["IconBarbell", "Gym"],
+  ["IconWriting", "Writing"],
+  ["IconSchool", "Study"],
+  ["IconSalad", "Nutrition"],
+  ["IconMusic", "Music"],
+  ["IconBrush", "Art"],
 ] as const;
 type HabitIdentityFieldsProps = {
   name: string;
@@ -45,12 +45,12 @@ export function HabitIdentityFields({
     <section className={cn(routinePanelClass, "space-y-5")}>
       <div>
         <label htmlFor="habit-name" className={labelClass}>
-          Nombre del hábito
+          Habit name
         </label>
         <input
           id="habit-name"
           className={fieldClass}
-          placeholder="Ej. Leer antes de dormir"
+          placeholder="e.g. Read before bed"
           value={name}
           onChange={(e) => onNameChange(e.target.value)}
           required
@@ -59,7 +59,7 @@ export function HabitIdentityFields({
       </div>
       <fieldset>
         <legend className={labelClass}>
-          Icono <small>Opcional</small>
+          Icon <small>Optional</small>
         </legend>
         <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
           {icons.map(([id, label]) => {

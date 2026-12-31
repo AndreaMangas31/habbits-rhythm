@@ -45,7 +45,7 @@ export function useHabitDetail(habitId: string) {
       } catch (err) {
         if (!cancelled) {
           setError(
-            err instanceof Error ? err.message : "Error al cargar el hábito",
+            err instanceof Error ? err.message : "Couldn't load the habit",
           );
           setData(null);
         }
@@ -69,9 +69,7 @@ export function useHabitDetail(habitId: string) {
       setData(detail);
       setError(null);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Error al cargar el hábito",
-      );
+      setError(err instanceof Error ? err.message : "Couldn't load the habit");
     }
   }, [habitId]);
 

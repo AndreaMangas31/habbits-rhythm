@@ -8,13 +8,13 @@ export function Background() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Fondo */}
+      {/* Background */}
       <div className="absolute inset-0 bg-linear-to-br from-[#FBF8FF] via-[#F7F4FF] to-[#FAFCFF]" />
 
       {/* Aurora */}
       <div className="aurora" />
 
-      {/* Glow central */}
+      {/* Central glow */}
       <div className="absolute left-1/2 top-1/2 h-175 w-175 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 blur-[35px]" />
 
       {/* Blobs */}

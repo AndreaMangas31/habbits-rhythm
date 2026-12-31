@@ -34,11 +34,11 @@ function createHabitGoal(
   const targets = [45, 20, 10, 8, 7, 1, 10, 30, 5];
   const units = [
     "min",
-    "páginas",
+    "pages",
     "min",
-    "vasos",
-    "horas",
-    "sesión",
+    "glasses",
+    "hours",
+    "sessions",
     "min",
     "min",
     "min",
@@ -49,7 +49,7 @@ function createHabitGoal(
     habitId,
     target: targets[index] ?? 1,
     period: "day",
-    unit: units[index] ?? "sesion",
+    unit: units[index] ?? "sessions",
     createdAt,
     updatedAt: createdAt,
   };

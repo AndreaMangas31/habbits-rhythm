@@ -4,14 +4,14 @@ import { fieldClass, labelClass } from "./formStyles";
 import { IconChevronDown } from "@tabler/icons-react";
 
 const units = [
-  "veces",
+  "times",
   "min",
-  "horas",
-  "páginas",
-  "vasos",
-  "pasos",
+  "hours",
+  "pages",
+  "glasses",
+  "steps",
   "km",
-  "sesiones",
+  "sessions",
 ];
 type HabitGoalFieldsProps = {
   amount: string;
@@ -29,7 +29,7 @@ export function HabitGoalFields({
   return (
     <div>
       <label className={labelClass} htmlFor="amount">
-        Objetivo diario
+        Daily goal
       </label>
       <div className="flex gap-3">
         <input
@@ -45,13 +45,13 @@ export function HabitGoalFields({
         <div className="relative flex-1">
           <select
             className={cn(fieldClass, "appearance-none")}
-            aria-label="Unidad del objetivo"
+            aria-label="Goal unit"
             value={unit}
             onChange={(e) => onUnitChange(e.target.value)}
           >
             {units.map((u) => (
               <option key={u} value={u}>
-                {u === "veces" && amount === "1" ? "vez" : u}
+                {u === "times" && amount === "1" ? "time" : u}
               </option>
             ))}
           </select>

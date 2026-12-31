@@ -13,7 +13,7 @@ There is currently no backend. The `fetchJSON` client resolves API requests thro
 - Calendar, goals, insights, statistics, and settings.
 - A **reset demo** option in Settings that clears onboarding and local records so users can start over.
 
-The interface is currently in Spanish. Data is stored locally in the browser using the keys `flowhabit:habits`, `flowhabit:checkins`, `flowhabit:notes`, and `flowhabit:initialized`.
+The interface is currently in English. Data is stored locally in the browser using the keys `flowhabit:habits`, `flowhabit:checkins`, `flowhabit:notes`, and `flowhabit:initialized`.
 
 ## Tech stack
 
@@ -34,8 +34,8 @@ Open [http://localhost:3000](http://localhost:3000). Yarn, pnpm, and Bun are als
 
 ### Environment variables
 
-| Variable | Description |
-| --- | --- |
+| Variable               | Description                                                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_USE_MOCK` | Mock mode is enabled unless this is set to exactly `false`. When disabled, `fetchJSON` sends requests to the `/api/...` routes defined in `src/shared/routes.ts`. Those server routes are not implemented yet. |
 
 No `.env` file is required for demo mode.
@@ -63,6 +63,7 @@ habbits-rhythm/
 - `features/dashboard/DashboardView.tsx` composes `DaySummary`, `TodayHabits`, `UpcomingHabits`, `ActivityPanel`, `ConsistencyPanel`, and `GoalsPanel`.
 - `components/habit/HabitCard.tsx` is shared by the dashboard and habit list, with an optional check-in control.
 - `features/habits/NewHabitView.tsx` owns the form state and coordinates the form fields and preview.
+- `stores/modalStore.tsx` controls open modal IDs; `components/layout/ModalManager.tsx` renders the active dialog once inside the root providers. Feature-specific modal components own their actions.
 - Tailwind utilities handle layout and styling. The onboarding background retains its original decorative CSS animations.
 
 Scheduled times are informational; each habit is checked off once its daily goal is met. Unscheduled days do not count against progress or streaks.

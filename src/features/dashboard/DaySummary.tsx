@@ -28,22 +28,22 @@ export function DaySummary({ done, total }: { done: number; total: number }) {
         <strong>{percent}%</strong>
       </div>
       <div className="relative z-10 min-w-0">
-        <p className="font-semibold text-sm text-[#5845ce]">Progreso de hoy</p>
+        <p className="font-semibold text-sm text-[#5845ce]">Today’s progress</p>
         <h2 className="my-1 text-2xl font-bold leading-tight tracking-tight sm:text-[clamp(1.65rem,2.3vw,2.25rem)]">
           {total
-            ? done + " de " + total + (total === 1 ? " hábito" : " hábitos")
-            : "Día de descanso"}
+            ? done + " of " + total + (total === 1 ? " habit" : " habits")
+            : "Rest day"}
         </h2>
         <p className="text-[#514c73] text-sm sm:text-base">
           {!total
-            ? "No tienes hábitos para hoy."
+            ? "You have no habits scheduled for today."
             : !left
-              ? "¡Rutina completada!"
+              ? "Routine complete!"
               : left === 1
-                ? "¡Solo te queda uno!"
+                ? "Only one left!"
                 : done
-                  ? "Te quedan " + left + " para terminar."
-                  : "Elige por cuál quieres empezar."}
+                  ? left + " left to complete."
+                  : "Choose a habit to get started."}
         </p>
       </div>
     </section>

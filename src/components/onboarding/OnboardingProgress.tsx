@@ -20,7 +20,7 @@ export function OnboardingProgress({
     <div className={cn("space-y-2", className)}>
       <div className="flex items-center justify-between text-sm font-medium text-muted">
         <span>
-          Paso {step} de {totalSteps}
+          Step {step} of {totalSteps}
         </span>
         <span className="font-stat">{percent}%</span>
       </div>
