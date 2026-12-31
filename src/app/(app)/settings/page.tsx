@@ -12,9 +12,9 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5 px-4 py-5 sm:px-6 lg:px-8">
       <div>
-        <h2 className="text-xl font-semibold">Ajustes</h2>
+        <h2 className="text-xl font-semibold">Settings</h2>
         <p className="text-sm text-muted">
-          Tu perfil y tu rutina en este navegador.
+          Your profile and routine in this browser.
         </p>
       </div>
 
@@ -28,7 +28,7 @@ export default function SettingsPage() {
               {userMock.firstName} {userMock.lastName}
             </p>
             <p className="text-sm text-muted">
-              Sin cuenta · datos guardados en este navegador
+              No account · data stored in this browser
             </p>
           </div>
         </div>
@@ -38,29 +38,29 @@ export default function SettingsPage() {
         padding="lg"
         className="space-y-3 border border-foreground/5 shadow-card"
       >
-        <h3 className="font-semibold">Tu rutina</h3>
+        <h3 className="font-semibold">Your routine</h3>
         <p className="text-sm text-muted">
-          Vuelve a elegir los hábitos sugeridos. Tus hábitos personalizados y tu
-          historial se conservarán.
+          Choose your suggested habits again. Your custom habits and history
+          will be kept.
         </p>
         <Link className={primaryActionClass} href="/onboarding">
-          Repetir bienvenida
+          Repeat onboarding
         </Link>
       </Card>
       <Card
         padding="lg"
         className="space-y-3 border border-foreground/5 shadow-card"
       >
-        <h3 className="font-semibold">Reiniciar demo</h3>
+        <h3 className="font-semibold">Reset demo</h3>
         <p className="text-sm text-muted">
-          Borra tus hábitos, registros y notas locales para empezar desde cero.
+          Delete your local habits, check-ins and notes to start fresh.
         </p>
         <Button
           variant="warning"
           className="rounded-xl"
           onClick={() => openModal("resetDemo")}
         >
-          Reiniciar demo
+          Reset demo
         </Button>
       </Card>
     </div>

@@ -10,7 +10,7 @@ import {
   startOfToday,
   subDays,
 } from "date-fns";
-import { es } from "date-fns/locale";
+import { enGB } from "date-fns/locale";
 import type {
   DayActivityLevel,
   HeatmapDay,
@@ -107,7 +107,7 @@ export function buildTrend(
 
     return {
       date: key,
-      label: format(date, "d MMM", { locale: es }),
+      label: format(date, "d MMM", { locale: enGB }),
       completed,
       total: totalHabits,
       completionRate: Math.round((completed / Math.max(1, totalHabits)) * 100),
@@ -161,8 +161,8 @@ export function buildActiveGoals(
         title: habit.name,
         completed,
         target: planned.length,
-        unit: "días",
-        periodLabel: "este mes",
+        unit: "days",
+        periodLabel: "this month",
       },
     ];
   });
@@ -200,18 +200,18 @@ export function getHabitMonthStats(checkIns: HabitCheckIn[], habit: Habit) {
 
 export function categoryFromHabit(habit: Habit) {
   const map: Record<string, string> = {
-    read: "Lectura",
-    sport: "Deporte",
+    read: "Reading",
+    sport: "Exercise",
     meditation: "Mindfulness",
-    "drink-water": "Salud",
-    "sleep-better": "Descanso",
-    "healthy-eating": "Nutrición",
-    writing: "Creatividad",
-    study: "Aprendizaje",
-    gratitude: "Bienestar",
+    "drink-water": "Health",
+    "sleep-better": "Rest",
+    "healthy-eating": "Nutrition",
+    writing: "Creativity",
+    study: "Learning",
+    gratitude: "Wellbeing",
   };
 
-  return map[habit.id] ?? "Hábito";
+  return map[habit.id] ?? "Habit";
 }
 
 export function parseDay(date: string) {

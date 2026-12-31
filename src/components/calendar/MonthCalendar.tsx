@@ -14,7 +14,7 @@ import {
   endOfWeek,
   subMonths,
 } from "date-fns";
-import { es } from "date-fns/locale";
+import { enGB } from "date-fns/locale";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
 import { toDayKey } from "@/lib/utils/habit-stats";
@@ -52,18 +52,18 @@ export function MonthCalendar({ checkIns, className }: MonthCalendarProps) {
     return eachDayOfInterval({ start, end });
   }, [month]);
 
-  const weekDays = ["L", "M", "X", "J", "V", "S", "D"];
+  const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   return (
     <div className={cn("space-y-4", className)}>
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold capitalize text-foreground">
-          {format(month, "MMMM yyyy", { locale: es })}
+          {format(month, "MMMM yyyy", { locale: enGB })}
         </h3>
         <div className="flex items-center gap-1">
           <button
             type="button"
-            aria-label="Mes anterior"
+            aria-label="Previous month"
             className="rounded-lg p-1.5 text-muted hover:bg-surface-hover hover:text-foreground"
             onClick={() => setMonth((prev) => subMonths(prev, 1))}
           >
@@ -71,7 +71,7 @@ export function MonthCalendar({ checkIns, className }: MonthCalendarProps) {
           </button>
           <button
             type="button"
-            aria-label="Mes siguiente"
+            aria-label="Next month"
             className="rounded-lg p-1.5 text-muted hover:bg-surface-hover hover:text-foreground"
             onClick={() => setMonth((prev) => addMonths(prev, 1))}
           >

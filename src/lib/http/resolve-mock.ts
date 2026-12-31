@@ -66,7 +66,7 @@ export function resolveMock(route: ApiRoute, options: ResolveOptions): unknown {
     path === routes.ONBOARDING.COMPLETE.path
   ) {
     if (!Array.isArray(json) || !json.every((id) => typeof id === "string"))
-      throw new Error("Selección no válida");
+      throw new Error("Invalid selection");
     return finishOnboarding(json);
   }
 
@@ -79,7 +79,7 @@ export function resolveMock(route: ApiRoute, options: ResolveOptions): unknown {
   if (method === "GET" && habitDetail) {
     const detail = readHabitDetail(habitDetail[1]!);
     if (!detail) {
-      throw new Error("Hábito no encontrado");
+      throw new Error("Habit not found");
     }
     return detail;
   }

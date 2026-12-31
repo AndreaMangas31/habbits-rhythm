@@ -22,11 +22,11 @@ import { HabitPreview } from "./HabitPreview";
 import { HabitIdeasPanel } from "./HabitIdeasPanel";
 
 const suggestedUnits: Record<string, string> = {
-  read: "páginas",
+  read: "pages",
   sport: "min",
   meditation: "min",
-  "drink-water": "vasos",
-  "sleep-better": "horas",
+  "drink-water": "glasses",
+  "sleep-better": "hours",
   writing: "min",
   study: "min",
 };
@@ -39,7 +39,7 @@ export function NewHabitView() {
   const [selectedWeekdays, setSelectedWeekdays] = useState(everyDay);
   const [times, setTimes] = useState<string[]>([]);
   const [amount, setAmount] = useState("1");
-  const [unit, setUnit] = useState("veces");
+  const [unit, setUnit] = useState("times");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const hours = times.filter(Boolean).sort();
@@ -63,7 +63,7 @@ export function NewHabitView() {
     setName(item.name);
     setIcon(item.iconName);
     setColor(item.color);
-    setUnit(suggestedUnits[item.id] ?? "veces");
+    setUnit(suggestedUnits[item.id] ?? "times");
     setAmount("1");
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -83,7 +83,7 @@ export function NewHabitView() {
       router.push("/dashboard");
     } catch {
       setSaving(false);
-      setError("No se pudo guardar. Vuelve a intentarlo.");
+      setError("Couldn't save your habit. Please try again.");
     }
   }
   return (
@@ -91,13 +91,13 @@ export function NewHabitView() {
       <header className="mb-5 md:mb-7 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="mb-1 text-[clamp(1.7rem,2.4vw,2.25rem)] font-bold leading-tight tracking-tight">
-            Nuevo hábito
+            New habit
           </h1>
-          <p className="text-muted">Personaliza tu rutina</p>
+          <p className="text-muted">Personalise your routine</p>
         </div>
         <Link
           href="/dashboard"
-          aria-label="Cancelar"
+          aria-label="Cancel"
           className={closeActionClass}
         >
           <IconX size={21} />

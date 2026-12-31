@@ -32,7 +32,7 @@ export function ResetDemoModal({ opened, onClose }: ResetDemoModalProps) {
       onClose();
       router.replace("/onboarding");
     } catch {
-      setError("No se pudieron borrar los datos. Vuelve a intentarlo.");
+      setError("We couldn't delete your data. Please try again.");
     } finally {
       setResetting(false);
     }
@@ -42,18 +42,18 @@ export function ResetDemoModal({ opened, onClose }: ResetDemoModalProps) {
     <Modal
       opened={opened}
       onClose={close}
-      title="¿Reiniciar tu rutina?"
+      title="Reset your routine?"
       centered
       size="sm"
       radius="lg"
       withCloseButton={!resetting}
       closeOnEscape={!resetting}
       closeOnClickOutside={!resetting}
-      closeButtonProps={{ "aria-label": "Cerrar" }}
+      closeButtonProps={{ "aria-label": "Close" }}
     >
       <p className="text-sm leading-relaxed text-muted">
-        Se borrarán todos tus hábitos, registros y notas guardados en este
-        navegador. Esta acción no se puede deshacer.
+        All habits, check-ins and notes stored in this browser will be deleted.
+        This cannot be undone.
       </p>
       {error && (
         <p role="alert" className="mt-4 text-sm text-red-700">
@@ -68,7 +68,7 @@ export function ResetDemoModal({ opened, onClose }: ResetDemoModalProps) {
           disabled={resetting}
           onClick={close}
         >
-          Cancelar
+          Cancel
         </button>
         <button
           type="button"
@@ -76,7 +76,7 @@ export function ResetDemoModal({ opened, onClose }: ResetDemoModalProps) {
           disabled={resetting}
           onClick={() => void confirm()}
         >
-          {resetting ? "Borrando…" : "Borrar datos"}
+          {resetting ? "Deleting…" : "Delete data"}
         </button>
       </div>
     </Modal>

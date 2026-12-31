@@ -40,7 +40,7 @@ export function SelectableHabitCard({
       <span className="text-sm font-semibold leading-tight tracking-tight max-w-full [overflow-wrap:anywhere] sm:text-base">
         {habit.id === "healthy-eating" ? (
           <>
-            <span className="sm:hidden">Comer sano</span>
+            <span className="sm:hidden">Eat well</span>
             <span className="hidden sm:inline">{habit.name}</span>
           </>
         ) : (
