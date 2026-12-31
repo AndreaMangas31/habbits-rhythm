@@ -47,7 +47,7 @@ function setState(nextState: HabitSeedState) {
     !setStorageItem(STORAGE_KEYS.checkIns, nextState.checkIns) ||
     !setStorageItem(STORAGE_KEYS.notes, nextState.notes)
   ) {
-    throw new Error("We couldn't save your changes in this browser.");
+    throw new Error("No se pudieron guardar los cambios en este navegador.");
   }
 }
 
@@ -77,7 +77,7 @@ function ensureInitialized() {
   }
   setState(state);
   if (!setStorageItem(STORAGE_KEYS.initialized, true)) {
-    throw new Error("We couldn't initialise local storage.");
+    throw new Error("No se pudo iniciar el almacenamiento local.");
   }
 }
 
@@ -155,7 +155,7 @@ export function toggleCheckInInStore(id: string, date: Date = new Date()) {
   const now = new Date().toISOString();
   const habit = state.habits.find((item) => item.id === id);
   if (!habit || habit.status !== "active" || !scheduled(habit, date)) {
-    throw new Error("This habit is not scheduled for today.");
+    throw new Error("Este hábito no está programado para hoy.");
   }
   const completedValue = habit.goal.target;
 
@@ -321,7 +321,7 @@ export function finishOnboarding(ids: string[]) {
   const presets = buildPresetHabits(now);
   const presetIds = new Set(presets.map((habit) => habit.id));
   const selected = new Set(ids.filter((id) => presetIds.has(id)));
-  if (!selected.size) throw new Error("Select at least one habit.");
+  if (!selected.size) throw new Error("Selecciona al menos un hábito.");
   const existing = new Set(previous.habits.map((habit) => habit.id));
   const added = presets.filter(
     (habit) => selected.has(habit.id) && !existing.has(habit.id),
@@ -342,7 +342,8 @@ export function finishOnboarding(ids: string[]) {
     setStorageItem(STORAGE_KEYS.initialized, true) &&
     setStorageItem(ONBOARDING_STORAGE_KEYS.selectedHabitIds, [...selected]) &&
     setStorageItem(ONBOARDING_STORAGE_KEYS.completedAt, now);
-  if (!saved) throw new Error("We couldn't save your routine in this browser.");
+  if (!saved)
+    throw new Error("No se pudo guardar la rutina en este navegador.");
   return { ok: true };
 }
 
@@ -354,6 +355,6 @@ export function clearOnboardingAndReset() {
   ].map(removeStorageItem);
 
   if (removed.some((result) => !result)) {
-    throw new Error("Couldn't delete all local records.");
+    throw new Error("No se pudieron borrar todos los registros locales.");
   }
 }

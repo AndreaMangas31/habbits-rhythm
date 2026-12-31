@@ -42,12 +42,12 @@ export function HabitCard(props: HabitCardProps) {
       {streak > 0 && (
         <span
           className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-muted sm:text-sm"
-          title="Current streak on scheduled days"
+          title="Racha actual en días programados"
         >
           <IconFlameFilled size={17} color="#f5913b" />
           {streak}{" "}
           <span className="hidden sm:inline">
-            {streak === 1 ? "day" : "days"}
+            {streak === 1 ? "día" : "días"}
           </span>
         </span>
       )}
@@ -57,7 +57,7 @@ export function HabitCard(props: HabitCardProps) {
           className="group grid size-11 shrink-0 place-items-center rounded-full disabled:opacity-60"
           aria-pressed={props.completedToday}
           aria-label={
-            (props.completedToday ? "Uncheck " : "Complete ") + habit.name
+            (props.completedToday ? "Desmarcar " : "Completar ") + habit.name
           }
           disabled={props.disabled || props.pending}
           aria-busy={props.pending || undefined}

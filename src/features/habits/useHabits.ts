@@ -53,7 +53,9 @@ export function useHabits() {
       } catch (err) {
         if (!cancelled) {
           setError(
-            err instanceof Error ? err.message : "Couldn't load your habits",
+            err instanceof Error
+              ? err.message
+              : "No se pudieron cargar los hábitos",
           );
         }
       } finally {
@@ -78,7 +80,9 @@ export function useHabits() {
       setError(null);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Couldn't load your habits",
+        err instanceof Error
+          ? err.message
+          : "No se pudieron cargar los hábitos",
       );
     }
   }, []);

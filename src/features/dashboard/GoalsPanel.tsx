@@ -7,17 +7,17 @@ export function GoalsPanel({ goals }: { goals: ActiveGoalProgress[] }) {
   return (
     <section className={routinePanelClass}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className={panelTitleClass}>Goals</h2>
+        <h2 className={panelTitleClass}>Objetivos</h2>
         <Link
           className="text-sm font-medium text-primary hover:underline"
           href="/goals"
         >
-          View all
+          Ver todos
         </Link>
       </div>
       {!goals.length && (
         <p className="mt-4 text-sm text-muted">
-          Create a habit to see your goals.
+          Crea un hábito para ver tus objetivos.
         </p>
       )}
       {goals.map((goal) => (

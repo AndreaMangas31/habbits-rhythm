@@ -26,10 +26,7 @@ export function TrendChart({
   return (
     <div className={cn("h-48 w-full", className)}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart
-          data={data}
-          margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
-        >
+        <LineChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(26,26,46,0.08)" />
           <XAxis
             dataKey="label"
@@ -47,7 +44,7 @@ export function TrendChart({
             tickFormatter={(value) => `${value}%`}
           />
           <Tooltip
-            formatter={(value) => [`${value}%`, "Completed"]}
+            formatter={(value) => [`${value}%`, "Completado"]}
             contentStyle={{
               borderRadius: 12,
               border: "1px solid rgba(26,26,46,0.08)",

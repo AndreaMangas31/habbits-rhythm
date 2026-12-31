@@ -4,7 +4,7 @@ import { routinePanelClass } from "@/components/ui/routineStyles";
 
 import { useState } from "react";
 import { format, parseISO } from "date-fns";
-import { enGB } from "date-fns/locale";
+import { es } from "date-fns/locale";
 import { IconChevronDown } from "@tabler/icons-react";
 import type { TrendPoint } from "@/types/dashboard";
 
@@ -18,18 +18,18 @@ export function ActivityPanel({ trend }: { trend: TrendPoint[] }) {
   return (
     <section className={routinePanelClass}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className={panelTitleClass}>Activity</h2>
+        <h2 className={panelTitleClass}>Actividad</h2>
         <div className="relative">
           <select
-            aria-label="Activity period"
+            aria-label="Periodo de actividad"
             className="appearance-none rounded-xl border border-foreground/10 bg-surface py-2 pl-3 pr-7 text-sm text-muted"
             value={period}
             onChange={(event) =>
               setPeriod(event.target.value === "30" ? 30 : 7)
             }
           >
-            <option value="7">Last 7 days</option>
-            <option value="30">Last 30 days</option>
+            <option value="7">Últimos 7 días</option>
+            <option value="30">Últimos 30 días</option>
           </select>
           <IconChevronDown
             className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted"
@@ -40,14 +40,14 @@ export function ActivityPanel({ trend }: { trend: TrendPoint[] }) {
       </div>
       <div className="mt-4 flex items-baseline gap-2">
         <strong className="text-[1.8rem] tracking-tight">{percentage}%</strong>
-        <span className="text-sm text-muted">of goals completed</span>
+        <span className="text-sm text-muted">de objetivos cumplidos</span>
       </div>
       <div
         className="mt-4 flex justify-between"
         style={{ gap: period === 7 ? "4%" : "1%" }}
       >
         {points.map((point, index) => {
-          const label = `${point.label}, ${point.completed} of ${point.total}`;
+          const label = `${point.label}, ${point.completed} de ${point.total}`;
           return (
             <div
               className="group relative flex min-w-0 flex-1 flex-col items-center gap-2 text-muted last:font-semibold last:text-primary hover:text-primary"
@@ -64,7 +64,7 @@ export function ActivityPanel({ trend }: { trend: TrendPoint[] }) {
               </div>
               <span className="text-sm capitalize">
                 {period === 7
-                  ? format(parseISO(point.date), "EEE", { locale: enGB })
+                  ? format(parseISO(point.date), "EEE", { locale: es })
                   : index % 6 === 2
                     ? point.label.split(" ")[0]
                     : ""}

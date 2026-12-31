@@ -13,7 +13,7 @@ There is currently no backend. The `fetchJSON` client resolves API requests thro
 - Calendar, goals, insights, statistics, and settings.
 - A **reset demo** option in Settings that clears onboarding and local records so users can start over.
 
-The interface is currently in English. Data is stored locally in the browser using the keys `flowhabit:habits`, `flowhabit:checkins`, `flowhabit:notes`, and `flowhabit:initialized`.
+The interface is currently in Spanish. Data is stored locally in the browser using the keys `flowhabit:habits`, `flowhabit:checkins`, `flowhabit:notes`, and `flowhabit:initialized`.
 
 ## Tech stack
 

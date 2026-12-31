@@ -7,7 +7,7 @@ import {
 
 import Link from "next/link";
 import { format } from "date-fns";
-import { enGB } from "date-fns/locale";
+import { es } from "date-fns/locale";
 import { IconPlus, IconSunFilled } from "@tabler/icons-react";
 import { Skeleton } from "@/components/ui";
 import { useDashboard } from "./useDashboard";
@@ -27,7 +27,7 @@ export function DashboardView() {
       <div
         className={routinePageClass}
         role="status"
-        aria-label="Loading your routine"
+        aria-label="Cargando tu rutina"
       >
         <Skeleton className="h-48 rounded-3xl" />
         <Skeleton className="h-96 mt-6 rounded-3xl" />
@@ -39,7 +39,7 @@ export function DashboardView() {
       <div className={routinePageClass}>
         <p role="alert">{error}</p>
         <button className={primaryActionClass} onClick={refresh}>
-          Try again
+          Reintentar
         </button>
       </div>
     );
@@ -58,11 +58,11 @@ export function DashboardView() {
             />
           </h1>
           <p className="text-muted first-letter:uppercase">
-            {format(new Date(), "EEEE, d MMMM", { locale: enGB })}
+            {format(new Date(), "EEEE, d 'de' MMMM", { locale: es })}
           </p>
         </div>
         <Link href="/habits/new" className={primaryActionClass}>
-          <IconPlus size={21} /> New habit
+          <IconPlus size={21} /> Nuevo hábito
         </Link>
       </header>
       <DaySummary

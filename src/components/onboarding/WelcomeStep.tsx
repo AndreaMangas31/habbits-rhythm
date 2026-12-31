@@ -27,7 +27,7 @@ export function WelcomeStep({ onStart }: { onStart: () => void }) {
         className="mt-8 h-[52px] w-[216px] rounded-2xl text-base font-semibold shadow-[0_8px_24px_#6454ee35]"
         onClick={onStart}
       >
-        Get started
+        Empezar
       </Button>
       <div className="mt-8 flex gap-2" aria-hidden="true">
         <span className="w-6 h-2 rounded-full bg-primary" />

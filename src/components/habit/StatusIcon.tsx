@@ -1,37 +1,46 @@
 "use client";
 
-import { IconCheck, IconFlame, IconMinus, IconX } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconFlame,
+  IconMinus,
+  IconX,
+} from "@tabler/icons-react";
 import { cn } from "@/lib/utils/cn";
 
 export type HabitDayStatus =
-  "pending" | "completed" | "streak" | "missed" | "future";
+  | "pending"
+  | "completed"
+  | "streak"
+  | "missed"
+  | "future";
 
 const statusConfig: Record<
   HabitDayStatus,
   { label: string; className: string; icon: typeof IconCheck }
 > = {
   pending: {
-    label: "Pending",
+    label: "Pendiente",
     className: "border-2 border-warning/70 bg-transparent text-warning",
     icon: IconMinus,
   },
   completed: {
-    label: "Completed",
+    label: "Completado",
     className: "border-transparent bg-success text-white",
     icon: IconCheck,
   },
   streak: {
-    label: "Active streak",
+    label: "Racha activa",
     className: "border-transparent bg-warning text-white",
     icon: IconFlame,
   },
   missed: {
-    label: "Missed",
+    label: "No hecho",
     className: "border-transparent bg-muted/40 text-white",
     icon: IconX,
   },
   future: {
-    label: "Future",
+    label: "Futuro",
     className: "border border-foreground/10 bg-transparent text-muted/50",
     icon: IconMinus,
   },

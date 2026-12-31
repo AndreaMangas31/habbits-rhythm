@@ -2,7 +2,7 @@ import { panelTitleClass } from "@/components/ui/routineStyles";
 import { routinePanelClass } from "@/components/ui/routineStyles";
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
-import { enGB } from "date-fns/locale";
+import { es } from "date-fns/locale";
 import type { HeatmapDay } from "@/types/dashboard";
 
 const intensityColors = [
@@ -17,19 +17,19 @@ export function ConsistencyPanel({ heatmap }: { heatmap: HeatmapDay[] }) {
   return (
     <section className={routinePanelClass}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className={panelTitleClass}>Consistency</h2>
+        <h2 className={panelTitleClass}>Constancia</h2>
         <Link
           className="text-sm font-medium text-primary hover:underline"
           href="/calendar"
         >
-          Calendar
+          Calendario
         </Link>
       </div>
-      <p className="text-sm text-muted mt-1">Last 30 days</p>
+      <p className="text-sm text-muted mt-1">Últimos 30 días</p>
       <div className="mt-4 grid grid-cols-10 gap-1.5 sm:gap-2">
         {heatmap.map((day) => {
           const date = parseISO(day.date);
-          const label = `${format(date, "d MMM", { locale: enGB })} · ${day.count} completed`;
+          const label = `${format(date, "d MMM", { locale: es })} · ${day.count} completados`;
           return (
             <span
               key={day.date}

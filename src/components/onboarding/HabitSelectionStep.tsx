@@ -45,11 +45,14 @@ export function HabitSelectionStep({
           className="py-2 text-sm sm:text-base font-medium text-muted hover:text-primary"
           onClick={onBack}
         >
-          Back
+          Volver
         </button>
         <span className="text-sm text-[#5845ce] font-medium" aria-live="polite">
-          {count} <span className="hidden sm:inline">selected</span>
-          <span className="sm:hidden">of {habitsMock.length}</span>
+          {count}{" "}
+          <span className="hidden sm:inline">
+            {count === 1 ? "seleccionado" : "seleccionados"}
+          </span>
+          <span className="sm:hidden">de {habitsMock.length}</span>
         </span>
         <Button
           size="lg"
@@ -57,7 +60,7 @@ export function HabitSelectionStep({
           disabled={!count}
           onClick={onContinue}
         >
-          Continue
+          Continuar
         </Button>
       </footer>
     </section>

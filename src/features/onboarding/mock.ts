@@ -2,18 +2,19 @@ import type { AppUser } from "@/types/user";
 
 export const userMock: AppUser = {
   id: "user-local-demo",
-  firstName: "Local",
-  lastName: "demo",
+  firstName: "Demo",
+  lastName: "local",
   email: "",
   avatarInitials: "FL",
 };
 
 export const onboardingCopyMock = {
-  welcomeTitle: ["Small habits,", "big changes."],
+  welcomeTitle: ["Pequeños hábitos,", "grandes cambios."],
   welcomeSubtitle:
-    "Build a routine that works for you and see your progress every day.",
-  selectionTitle: "What habits do you want to build?",
-  selectionSubtitle: "Choose the habits that matter most to you.",
-  confirmationTitle: "Great! Here are your habits",
-  confirmationSubtitle: "You can always edit them later.",
+    "Construye tu rutina ideal y conviértela en progreso visible cada día.",
+  selectionTitle: "¿Qué hábitos quieres construir?",
+  selectionSubtitle:
+    "Selecciona los que más te importan para iniciar tu rutina.",
+  confirmationTitle: "¡Genial! Estos son tus hábitos",
+  confirmationSubtitle: "Siempre puedes editarlos más tarde.",
 };

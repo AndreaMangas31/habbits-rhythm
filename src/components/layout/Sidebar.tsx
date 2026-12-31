@@ -18,12 +18,12 @@ import { cn } from "@/lib/utils/cn";
 const groups = [
   [
     ["/dashboard", "Dashboard", IconLayoutDashboard],
-    ["/habits", "My habits", IconListCheck],
-    ["/calendar", "Calendar", IconCalendar],
+    ["/habits", "Mis hábitos", IconListCheck],
+    ["/calendar", "Calendario", IconCalendar],
   ],
   [
-    ["/goals", "Goals", IconTarget],
-    ["/stats", "Stats", IconChartBar],
+    ["/goals", "Objetivos", IconTarget],
+    ["/stats", "Estadísticas", IconChartBar],
     ["/insights", "Insights", IconSparkles],
   ],
 ] as const;
@@ -61,18 +61,18 @@ export function Sidebar({
         </Link>
         <button
           onClick={onToggle}
-          aria-label={collapsed ? "Expand menu" : "Collapse menu"}
+          aria-label={collapsed ? "Expandir menú" : "Contraer menú"}
           className="text-muted hover:text-primary p-1"
         >
           <IconLayoutSidebar size={19} />
         </button>
       </div>
-      <nav aria-label="Main navigation" className="mt-10 flex-1">
+      <nav aria-label="Principal" className="mt-10 flex-1">
         {groups.map((links, i) => (
           <div key={i} className="mb-8 space-y-1">
             {!collapsed && (
               <p className="px-4 pb-2 text-xs font-semibold uppercase tracking-widest text-[#7b7c94]">
-                {i ? "Progress" : "Menu"}
+                {i ? "Progreso" : "Menú"}
               </p>
             )}
             {links.map(([href, label, Icon]) => {
@@ -101,18 +101,18 @@ export function Sidebar({
       </nav>
       <Link
         href="/settings"
-        title="Settings"
+        title="Ajustes"
         className={cn(
           "flex items-center gap-3 p-3 text-[#626379] font-medium hover:text-primary",
           collapsed && "justify-center",
         )}
       >
         <IconSettings size={21} />
-        {!collapsed && "Settings"}
+        {!collapsed && "Ajustes"}
       </Link>
       <Link
         href="/settings"
-        aria-label="Profile"
+        aria-label="Perfil"
         className={cn(
           "flex items-center gap-3 mt-4 border-t border-[#eeeef5] pt-5 px-2",
           collapsed && "px-0 justify-center",
@@ -126,7 +126,7 @@ export function Sidebar({
             <b>
               {userMock.firstName} {userMock.lastName}
             </b>
-            <p className="text-muted">My profile</p>
+            <p className="text-muted">Mi perfil</p>
           </div>
         )}
       </Link>

@@ -9,9 +9,9 @@ import { IconPlus, IconX } from "@tabler/icons-react";
 import { days, everyDay } from "./routine";
 
 const frequencies = [
-  ["Every day", everyDay],
-  ["Weekdays", [1, 2, 3, 4, 5]],
-  ["Weekends", [6, 7]],
+  ["Todos los días", everyDay],
+  ["Lunes a viernes", [1, 2, 3, 4, 5]],
+  ["Fin de semana", [6, 7]],
 ] as const;
 type HabitScheduleFieldsProps = {
   ids: number[];
@@ -36,7 +36,7 @@ export function HabitScheduleFields({
   return (
     <>
       <fieldset>
-        <legend className={labelClass}>Frequency</legend>
+        <legend className={labelClass}>Frecuencia</legend>
         <div className="flex flex-wrap gap-1.5 sm:gap-2">
           {frequencies.map(([label, days]) => (
             <button
@@ -71,19 +71,19 @@ export function HabitScheduleFields({
           className={ids.length ? "text-muted text-sm" : "text-red-700 text-sm"}
         >
           {ids.length
-            ? "Select the days to customise your schedule."
-            : "Select at least one day."}
+            ? "Toca los días para personalizar la frecuencia."
+            : "Selecciona al menos un día."}
         </p>
       </fieldset>
       <fieldset>
         <legend className={labelClass}>
-          Schedule <small>Optional</small>
+          Horario <small>Opcional</small>
         </legend>
         {times.map((hour, i) => (
           <div className="mb-2 flex gap-2" key={i}>
             <input
               type="time"
-              aria-label={"Time " + (i + 1)}
+              aria-label={"Hora " + (i + 1)}
               className={fieldClass}
               value={hour}
               onChange={(e) =>
@@ -95,7 +95,7 @@ export function HabitScheduleFields({
             <button
               type="button"
               className={closeActionClass}
-              aria-label={"Remove time " + (i + 1)}
+              aria-label={"Quitar hora " + (i + 1)}
               onClick={() => onTimesChange(times.filter((_, j) => i !== j))}
             >
               <IconX size={19} />
@@ -104,7 +104,7 @@ export function HabitScheduleFields({
         ))}
         {duplicate && (
           <p role="alert" className="text-red-700 text-sm">
-            This time has already been added.
+            Esta hora ya está añadida.
           </p>
         )}
         <button
@@ -113,12 +113,12 @@ export function HabitScheduleFields({
           onClick={() => onTimesChange([...times, ""])}
         >
           <IconPlus size={18} />
-          Add time
+          Añadir hora
         </button>
         {times.length > 0 && (
           <p className="text-muted mt-2 text-sm">
-            Times are optional guides. Mark the habit when you meet your daily
-            goal.
+            Las horas son orientativas. Marca el hábito una vez al cumplir el
+            objetivo del día.
           </p>
         )}
       </fieldset>

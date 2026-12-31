@@ -20,7 +20,7 @@ export default function InsightsPage() {
     const pending = data.todayHabits.filter((item) => !item.completedToday);
 
     return {
-      bestName: best?.habit.name ?? "Your habits",
+      bestName: best?.habit.name ?? "tus hábitos",
       bestStreak: best?.streak ?? 0,
       pendingCount: pending.length,
       weekly: data.weeklyProgress,
@@ -32,7 +32,7 @@ export default function InsightsPage() {
       <div>
         <h2 className="text-xl font-semibold">Insights</h2>
         <p className="text-sm text-muted">
-          Quick insights based on your routine.
+          Lecturas rápidas generadas a partir de tus datos mock.
         </p>
       </div>
 
@@ -41,26 +41,25 @@ export default function InsightsPage() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           <Card padding="lg" className="border border-foreground/5 shadow-card">
-            <p className="text-sm font-medium text-primary">Best streak</p>
+            <p className="text-sm font-medium text-primary">Racha destacada</p>
             <p className="mt-2 text-lg font-semibold">
-              {insight.bestName}: {insight.bestStreak} consecutive scheduled
-              days.
+              {insight.bestName} lleva {insight.bestStreak} días seguidos.
             </p>
           </Card>
           <Card padding="lg" className="border border-foreground/5 shadow-card">
-            <p className="text-sm font-medium text-warning">Today’s focus</p>
+            <p className="text-sm font-medium text-warning">Foco de hoy</p>
             <p className="mt-2 text-lg font-semibold">
-              You have {insight.pendingCount} habits left to complete today.
+              Te quedan {insight.pendingCount} hábitos por completar hoy.
             </p>
           </Card>
           <Card
             padding="lg"
             className="border border-foreground/5 shadow-card md:col-span-2"
           >
-            <p className="text-sm font-medium text-success">This week</p>
+            <p className="text-sm font-medium text-success">Semana en curso</p>
             <p className="mt-2 text-lg font-semibold">
-              You’ve reached {insight.weekly}% of your weekly goal. Keep going
-              at your own pace.
+              Vas al {insight.weekly}% de tu objetivo semanal. Mantén el ritmo
+              en los bloques de mañana y noche.
             </p>
           </Card>
         </div>

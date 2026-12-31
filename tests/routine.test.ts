@@ -1,11 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addDays, format, getISODay, startOfToday } from "date-fns";
-import {
-  goalLabel,
-  scheduled,
-  validateHabitInput,
-} from "@/features/habits/routine";
+import { scheduled, validateHabitInput } from "@/features/habits/routine";
 import { calculateStreaks } from "@/lib/utils/date";
 import { buildTrend } from "@/lib/utils/habit-stats";
 import {
@@ -21,14 +17,14 @@ import type { CreateHabitInput, Habit, HabitCheckIn } from "@/types/habit";
 
 const start = new Date(2026, 11, 21, 12); // Monday, in the local timezone.
 const input: CreateHabitInput = {
-  name: "Read",
+  name: "Leer",
   description: "",
   icon: "IconPlant2",
   color: "habit-1",
   frequency: "weekly",
   weekdays: [1, 3, 5],
   times: ["08:30"],
-  goal: { target: 1, period: "day", unit: "times" },
+  goal: { target: 1, period: "day", unit: "veces" },
 };
 const habit: Habit = {
   ...input,
@@ -160,10 +156,10 @@ test("onboarding and check-ins persist without inventing history", () => {
     assert.deepEqual(readCheckIns(), []);
     const newHabit = createHabitInStore({
       ...input,
-      name: "  Water  ",
+      name: "  Agua  ",
       weekdays: [getISODay(new Date())],
     });
-    assert.equal(newHabit.name, "Water");
+    assert.equal(newHabit.name, "Agua");
     assert.deepEqual(newHabit.times, ["08:30"]);
     assert.equal(readDashboardSummary().todayHabits.length, 2);
     assert.equal(toggleCheckInInStore(newHabit.id).status, "completed");
@@ -177,7 +173,7 @@ test("onboarding and check-ins persist without inventing history", () => {
     assert.deepEqual(
       readActiveHabits()
         .map((item) => item.name)
-        .includes("Water"),
+        .includes("Agua"),
       true,
     );
     assert.equal(readCheckIns(newHabit.id).length, 1);
@@ -191,10 +187,4 @@ test("onboarding and check-ins persist without inventing history", () => {
   } finally {
     Reflect.deleteProperty(globalThis, "window");
   }
-});
-
-test("goal labels remain English when legacy Spanish units are loaded", () => {
-  assert.equal(goalLabel(1, "veces"), "1 time");
-  assert.equal(goalLabel(2, "páginas"), "2 pages");
-  assert.equal(goalLabel(1, "hours"), "1 hour");
 });

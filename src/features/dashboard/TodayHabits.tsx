@@ -30,11 +30,11 @@ export function TodayHabits({
   return (
     <section className={routinePanelClass}>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-        <h2 className={panelTitleClass}>Today’s habits</h2>
+        <h2 className={panelTitleClass}>Hábitos de hoy</h2>
         <div
           className="flex rounded-xl bg-background p-1"
           role="group"
-          aria-label="Filter today's habits"
+          aria-label="Filtrar hábitos de hoy"
         >
           <button
             type="button"
@@ -42,7 +42,7 @@ export function TodayHabits({
             aria-pressed={!pendingOnly}
             onClick={() => setPendingOnly(false)}
           >
-            All
+            Todos
           </button>
           <button
             type="button"
@@ -50,7 +50,7 @@ export function TodayHabits({
             aria-pressed={pendingOnly}
             onClick={() => setPendingOnly(true)}
           >
-            Pending
+            Pendientes
           </button>
         </div>
       </div>
@@ -76,12 +76,12 @@ export function TodayHabits({
       {!rows.length && (
         <p className="py-7 text-muted text-center" role="status">
           {items.length
-            ? "All caught up!"
-            : "No habits are scheduled for today."}
+            ? "¡Todo al día!"
+            : "No hay hábitos programados para hoy."}
         </p>
       )}
       <Link className={addActionClass} href="/habits/new">
-        <IconPlus size={18} /> Add habit
+        <IconPlus size={18} /> Añadir hábito
       </Link>
     </section>
   );

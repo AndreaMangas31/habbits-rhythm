@@ -36,8 +36,10 @@ export default function CalendarPage() {
   return (
     <div className="space-y-5 px-4 py-5 sm:px-6 lg:px-8">
       <div>
-        <h2 className="text-xl font-semibold">Calendar</h2>
-        <p className="text-sm text-muted">Monthly view of completed habits.</p>
+        <h2 className="text-xl font-semibold">Calendario</h2>
+        <p className="text-sm text-muted">
+          Vista mensual de completados por hábito.
+        </p>
       </div>
 
       {loading ? (

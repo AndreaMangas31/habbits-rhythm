@@ -1,7 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
-import { enGB } from "date-fns/locale";
+import { es } from "date-fns/locale";
 import { IconBell, IconSearch } from "@tabler/icons-react";
 import { userMock } from "@/features/onboarding/mock";
 
@@ -10,7 +10,7 @@ type TopBarProps = {
 };
 
 export function TopBar({ title }: TopBarProps) {
-  const todayLabel = format(new Date(), "EEEE, d MMMM", { locale: enGB });
+  const todayLabel = format(new Date(), "EEEE, d MMMM", { locale: es });
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/6 bg-background/80 px-4 py-4 backdrop-blur sm:px-6 lg:px-8">
@@ -24,14 +24,14 @@ export function TopBar({ title }: TopBarProps) {
       <div className="flex items-center gap-2">
         <button
           type="button"
-          aria-label="Search"
+          aria-label="Buscar"
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-foreground/8 bg-surface text-muted hover:text-foreground"
         >
           <IconSearch className="h-4 w-4" stroke={1.8} />
         </button>
         <button
           type="button"
-          aria-label="Notifications"
+          aria-label="Notificaciones"
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-foreground/8 bg-surface text-muted hover:text-foreground"
         >
           <IconBell className="h-4 w-4" stroke={1.8} />
