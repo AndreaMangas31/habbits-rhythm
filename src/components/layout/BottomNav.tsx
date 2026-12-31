@@ -15,7 +15,7 @@ const items = [
   { href: "/dashboard", label: "Inicio", icon: IconHome2 },
   { href: "/habits", label: "Hábitos", icon: IconListCheck },
   { href: "/habits/new", label: "Añadir", icon: IconPlus, primary: true },
-  { href: "/stats", label: "Stats", icon: IconChartBar },
+  { href: "/stats", label: "Progreso", icon: IconChartBar },
   { href: "/settings", label: "Ajustes", icon: IconSettings },
 ] as const;
 
@@ -34,7 +34,10 @@ export function BottomNav() {
 
           if ("primary" in item && item.primary) {
             return (
-              <li key={item.href} className="relative -top-3 flex flex-1 justify-center">
+              <li
+                key={item.href}
+                className="relative -top-3 flex flex-1 justify-center"
+              >
                 <Link
                   href={item.href}
                   aria-label={item.label}
@@ -51,7 +54,7 @@ export function BottomNav() {
               <Link
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center gap-1 px-2 py-2 text-[11px] font-medium",
+                  "flex flex-col items-center gap-1 px-2 py-2 text-xs font-medium",
                   active ? "text-primary" : "text-muted",
                 )}
               >

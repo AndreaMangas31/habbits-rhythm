@@ -1,7 +1,7 @@
-import { formatISO, startOfDay, subDays } from "date-fns";
-import { habitNotesMock } from "@/features/habit-detail/mock";
+import { scheduled, validateHabitInput } from "@/features/habits/routine";
+import { startOfDay } from "date-fns";
 import { userMock } from "@/features/onboarding/mock";
-import { generateSeedState } from "@/lib/mock-data/seed";
+import { buildPresetHabits } from "@/lib/mock-data/seed";
 import {
   STORAGE_KEYS,
   getStorageItem,
@@ -42,51 +42,13 @@ function getState(): HabitSeedState {
 }
 
 function setState(nextState: HabitSeedState) {
-  setStorageItem(STORAGE_KEYS.habits, nextState.habits);
-  setStorageItem(STORAGE_KEYS.checkIns, nextState.checkIns);
-  setStorageItem(STORAGE_KEYS.notes, nextState.notes);
-}
-
-function buildSeedNotes(habits: Habit[]): HabitNote[] {
-  return habits.slice(0, 4).flatMap((habit, habitIndex) =>
-    [3, 8, 14].map((daysAgo, noteIndex) => {
-      const date = subDays(new Date(), daysAgo + habitIndex);
-      const createdAt = formatISO(date);
-
-      return {
-        id: `note-${habit.id}-${noteIndex}`,
-        habitId: habit.id,
-        date: toDayKey(date),
-        content: habitNotesMock[(habitIndex + noteIndex) % habitNotesMock.length]!,
-        createdAt,
-        updatedAt: createdAt,
-      };
-    }),
-  );
-}
-
-function applySelectedHabitFilter(seed: HabitSeedState): HabitSeedState {
-  const selectedIds = getStorageItem<string[]>(
-    ONBOARDING_STORAGE_KEYS.selectedHabitIds,
-    [],
-  );
-
-  if (selectedIds.length === 0) {
-    return {
-      ...seed,
-      notes: buildSeedNotes(seed.habits),
-    };
+  if (
+    !setStorageItem(STORAGE_KEYS.habits, nextState.habits) ||
+    !setStorageItem(STORAGE_KEYS.checkIns, nextState.checkIns) ||
+    !setStorageItem(STORAGE_KEYS.notes, nextState.notes)
+  ) {
+    throw new Error("No se pudieron guardar los cambios en este navegador.");
   }
-
-  const habits = seed.habits.filter((habit) => selectedIds.includes(habit.id));
-  const habitIds = new Set(habits.map((habit) => habit.id));
-  const checkIns = seed.checkIns.filter((item) => habitIds.has(item.habitId));
-
-  return {
-    habits,
-    checkIns,
-    notes: buildSeedNotes(habits),
-  };
 }
 
 function ensureBrowserRuntime() {
@@ -102,9 +64,21 @@ function ensureInitialized() {
     return;
   }
 
-  const seedState = applySelectedHabitFilter(generateSeedState());
-  setState(seedState);
-  setStorageItem(STORAGE_KEYS.initialized, true);
+  // Never invent past check-ins when a visitor starts a routine. Retain legacy local records.
+  const state = getState();
+  const selectedIds = getStorageItem<string[]>(
+    ONBOARDING_STORAGE_KEYS.selectedHabitIds,
+    [],
+  );
+  if (!state.habits.length && selectedIds.length) {
+    state.habits = buildPresetHabits().filter((habit) =>
+      selectedIds.includes(habit.id),
+    );
+  }
+  setState(state);
+  if (!setStorageItem(STORAGE_KEYS.initialized, true)) {
+    throw new Error("No se pudo iniciar el almacenamiento local.");
+  }
 }
 
 function makeId(prefix: string) {
@@ -129,6 +103,7 @@ export function readCheckIns(habitId?: string) {
 }
 
 export function createHabitInStore(data: CreateHabitInput) {
+  validateHabitInput(data);
   ensureBrowserRuntime();
   ensureInitialized();
 
@@ -138,11 +113,13 @@ export function createHabitInStore(data: CreateHabitInput) {
 
   const habit: Habit = {
     id: habitId,
-    name: data.name,
+    name: data.name.trim(),
     description: data.description,
     icon: data.icon,
     color: data.color,
     frequency: data.frequency,
+    weekdays: data.weekdays,
+    times: data.times,
     status: "active",
     goal: {
       id: makeId("goal"),
@@ -160,7 +137,7 @@ export function createHabitInStore(data: CreateHabitInput) {
 
   setState({
     ...state,
-    habits: [...state.habits, habit],
+    habits: [habit, ...state.habits],
   });
 
   return habit;
@@ -177,7 +154,10 @@ export function toggleCheckInInStore(id: string, date: Date = new Date()) {
   );
   const now = new Date().toISOString();
   const habit = state.habits.find((item) => item.id === id);
-  const completedValue = habit?.goal.target ?? 1;
+  if (!habit || habit.status !== "active" || !scheduled(habit, date)) {
+    throw new Error("Este hábito no está programado para hoy.");
+  }
+  const completedValue = habit.goal.target;
 
   if (existing?.status === "completed") {
     const updated: HabitCheckIn = {
@@ -264,29 +244,34 @@ export function readDashboardSummary(): DashboardSummary {
   const habits = getActiveHabits(state);
   const habitIds = habits.map((habit) => habit.id);
   const today = startOfDay(new Date());
-  const weekly = buildWeeklyProgress(state.checkIns, habitIds);
+  const weekly = buildWeeklyProgress(state.checkIns, habits);
 
-  const todayHabits: TodayHabitItem[] = habits.map((habit) => {
-    const habitCheckIns = getCheckInsForHabit(state.checkIns, habit.id);
-    const streaks = calculateStreaks(habitCheckIns);
-    const checkIn = habitCheckIns.find((item) => item.date === toDayKey(today));
+  const todayHabits: TodayHabitItem[] = habits
+    .filter((h) => scheduled(h, today))
+    .map((habit) => {
+      const habitCheckIns = getCheckInsForHabit(state.checkIns, habit.id);
+      const streaks = calculateStreaks(habitCheckIns, habit, today);
+      const checkIn = habitCheckIns.find(
+        (item) => item.date === toDayKey(today),
+      );
 
-    return {
-      habit,
-      completedToday: isCompletedOnDate(state.checkIns, habit.id, today),
-      streak: streaks.current,
-      checkIn,
-    };
-  });
+      return {
+        habit,
+        completedToday: isCompletedOnDate(state.checkIns, habit.id, today),
+        streak: streaks.current,
+        checkIn,
+      };
+    });
 
   return {
-      user: userMock,
-      weeklyProgress: weekly.weeklyProgress,
+    user: userMock,
+    weeklyProgress: weekly.weeklyProgress,
     weeklyCompleted: weekly.weeklyCompleted,
     weeklyTarget: weekly.weeklyTarget,
     todayHabits,
+    upcomingHabits: habits.filter((h) => !scheduled(h, today)),
     heatmap: buildHeatmap(state.checkIns, habitIds, 30),
-    trend: buildTrend(state.checkIns, habitIds, 30),
+    trend: buildTrend(state.checkIns, habitIds, 30, habits),
     goals: buildActiveGoals(habits, state.checkIns),
   };
 }
@@ -311,8 +296,8 @@ export function readHabitDetail(id: string) {
     habit,
     checkIns,
     notes,
-    stats: getHabitMonthStats(checkIns),
-    trend: buildTrend(checkIns, [id], 30),
+    stats: getHabitMonthStats(checkIns, habit),
+    trend: buildTrend(checkIns, [id], 30, [habit]),
     completedToday: isCompletedOnDate(checkIns, id, new Date()),
     user: userMock,
   };
@@ -328,18 +313,48 @@ export function isOnboardingCompleted() {
   );
 }
 
-export function resetMockStore() {
+// Keep custom habits and past records intact when revisiting onboarding.
+export function finishOnboarding(ids: string[]) {
   ensureBrowserRuntime();
-  setStorageItem(STORAGE_KEYS.initialized, false);
-  setStorageItem(STORAGE_KEYS.habits, []);
-  setStorageItem(STORAGE_KEYS.checkIns, []);
-  setStorageItem(STORAGE_KEYS.notes, []);
-  ensureInitialized();
+  const previous = getState();
+  const now = new Date().toISOString();
+  const presets = buildPresetHabits(now);
+  const presetIds = new Set(presets.map((habit) => habit.id));
+  const selected = new Set(ids.filter((id) => presetIds.has(id)));
+  if (!selected.size) throw new Error("Selecciona al menos un hábito.");
+  const existing = new Set(previous.habits.map((habit) => habit.id));
+  const added = presets.filter(
+    (habit) => selected.has(habit.id) && !existing.has(habit.id),
+  );
+  const habits = previous.habits.map((habit): Habit => {
+    if (!presetIds.has(habit.id)) return habit;
+    const active = selected.has(habit.id);
+    return {
+      ...habit,
+      status: active ? "active" : "archived",
+      archivedAt: active ? null : (habit.archivedAt ?? now),
+    };
+  });
+  const saved =
+    setStorageItem(STORAGE_KEYS.habits, [...habits, ...added]) &&
+    setStorageItem(STORAGE_KEYS.checkIns, previous.checkIns) &&
+    setStorageItem(STORAGE_KEYS.notes, previous.notes) &&
+    setStorageItem(STORAGE_KEYS.initialized, true) &&
+    setStorageItem(ONBOARDING_STORAGE_KEYS.selectedHabitIds, [...selected]) &&
+    setStorageItem(ONBOARDING_STORAGE_KEYS.completedAt, now);
+  if (!saved)
+    throw new Error("No se pudo guardar la rutina en este navegador.");
+  return { ok: true };
 }
 
 export function clearOnboardingAndReset() {
   ensureBrowserRuntime();
-  removeStorageItem(ONBOARDING_STORAGE_KEYS.completedAt);
-  removeStorageItem(ONBOARDING_STORAGE_KEYS.selectedHabitIds);
-  resetMockStore();
+  const removed = [
+    ...Object.values(ONBOARDING_STORAGE_KEYS),
+    ...Object.values(STORAGE_KEYS),
+  ].map(removeStorageItem);
+
+  if (removed.some((result) => !result)) {
+    throw new Error("No se pudieron borrar todos los registros locales.");
+  }
 }

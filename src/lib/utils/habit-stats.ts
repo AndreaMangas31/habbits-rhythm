@@ -1,12 +1,13 @@
+import { scheduled } from "@/features/habits/routine";
 import {
   eachDayOfInterval,
+  endOfMonth,
   format,
   formatISO,
   parseISO,
   startOfDay,
   startOfMonth,
   startOfToday,
-  startOfWeek,
   subDays,
 } from "date-fns";
 import { es } from "date-fns/locale";
@@ -23,10 +24,7 @@ export function toDayKey(date: Date) {
   return formatISO(startOfDay(date), { representation: "date" });
 }
 
-export function getCheckInsForHabit(
-  checkIns: HabitCheckIn[],
-  habitId: string,
-) {
+export function getCheckInsForHabit(checkIns: HabitCheckIn[], habitId: string) {
   return checkIns.filter((item) => item.habitId === habitId);
 }
 
@@ -35,8 +33,7 @@ export function isCompletedOnDate(
   habitId: string,
   date: Date | string,
 ) {
-  const day =
-    typeof date === "string" ? date : toDayKey(date);
+  const day = typeof date === "string" ? date : toDayKey(date);
   return checkIns.some(
     (item) =>
       item.habitId === habitId &&
@@ -84,48 +81,55 @@ export function buildTrend(
   checkIns: HabitCheckIn[],
   habitIds: string[],
   days = 30,
+  habits?: Habit[],
 ): TrendPoint[] {
   const today = startOfToday();
   const start = subDays(today, days - 1);
   const range = eachDayOfInterval({ start, end: today });
-  const totalHabits = Math.max(habitIds.length, 1);
+
   const relevant = checkIns.filter((item) => habitIds.includes(item.habitId));
 
   return range.map((date) => {
     const key = toDayKey(date);
-    const completed = relevant.filter(
-      (item) => item.date === key && item.status === "completed",
-    ).length;
+    const scheduledIds =
+      habits?.filter((h) => scheduled(h, date)).map((h) => h.id) ?? habitIds;
+    const totalHabits = scheduledIds.length;
+    const completed = new Set(
+      relevant
+        .filter(
+          (item) =>
+            scheduledIds.includes(item.habitId) &&
+            item.date === key &&
+            item.status === "completed",
+        )
+        .map((item) => item.habitId),
+    ).size;
 
     return {
       date: key,
       label: format(date, "d MMM", { locale: es }),
       completed,
       total: totalHabits,
-      completionRate: Math.round((completed / totalHabits) * 100),
+      completionRate: Math.round((completed / Math.max(1, totalHabits)) * 100),
     };
   });
 }
 
-export function buildWeeklyProgress(
-  checkIns: HabitCheckIn[],
-  habitIds: string[],
-) {
+export function buildWeeklyProgress(checkIns: HabitCheckIn[], habits: Habit[]) {
   const today = startOfToday();
-  const weekStart = startOfWeek(today, { weekStartsOn: 1 });
-  const days = eachDayOfInterval({ start: weekStart, end: today });
-  const target = habitIds.length * days.length;
-  const completed = checkIns.filter(
-    (item) =>
-      habitIds.includes(item.habitId) &&
-      item.status === "completed" &&
-      item.date >= toDayKey(weekStart) &&
-      item.date <= toDayKey(today),
-  ).length;
+  const days = today.getDay() || 7;
+  const points = buildTrend(
+    checkIns,
+    habits.map((h) => h.id),
+    days,
+    habits,
+  );
+  const target = points.reduce((sum, p) => sum + p.total, 0);
+  const completed = points.reduce((sum, p) => sum + p.completed, 0);
 
   return {
     weeklyCompleted: completed,
-    weeklyTarget: Math.max(target, 1),
+    weeklyTarget: target,
     weeklyProgress: Math.min(
       100,
       Math.round((completed / Math.max(target, 1)) * 100),
@@ -137,50 +141,60 @@ export function buildActiveGoals(
   habits: Habit[],
   checkIns: HabitCheckIn[],
 ): ActiveGoalProgress[] {
-  const monthStart = startOfMonth(startOfToday());
-  const monthKey = toDayKey(monthStart);
+  const today = startOfToday();
+  const monthDays = eachDayOfInterval({
+    start: startOfMonth(today),
+    end: endOfMonth(today),
+  });
 
-  return habits.slice(0, 4).map((habit) => {
-    const monthCheckIns = checkIns.filter(
-      (item) =>
-        item.habitId === habit.id &&
-        item.date >= monthKey &&
-        item.status === "completed",
-    );
-    const target = habit.goal.period === "month" ? habit.goal.target : 15;
+  return habits.slice(0, 4).flatMap((habit) => {
+    const planned = monthDays.filter((date) => scheduled(habit, date));
+    if (!planned.length) return [];
+    const completed = planned.filter(
+      (date) => date <= today && isCompletedOnDate(checkIns, habit.id, date),
+    ).length;
 
-    return {
-      id: `goal-progress-${habit.id}`,
-      habitId: habit.id,
-      title: `${habit.name} ${target} días este mes`,
-      completed: monthCheckIns.length,
-      target,
-      unit: "días",
-      periodLabel: "este mes",
-    };
+    return [
+      {
+        id: `goal-progress-${habit.id}`,
+        habitId: habit.id,
+        title: habit.name,
+        completed,
+        target: planned.length,
+        unit: "días",
+        periodLabel: "este mes",
+      },
+    ];
   });
 }
 
-export function getHabitMonthStats(checkIns: HabitCheckIn[]) {
-  const streaks = calculateStreaks(checkIns);
-  const monthStart = startOfMonth(startOfToday());
-  const monthKey = toDayKey(monthStart);
-  const monthItems = checkIns.filter((item) => item.date >= monthKey);
-  const completedMonth = monthItems.filter(
-    (item) => item.status === "completed",
-  ).length;
-  const totalMonth = Math.max(monthItems.length, 1);
-  const allCompleted = checkIns.filter(
-    (item) => item.status === "completed",
-  ).length;
-  const allTotal = Math.max(checkIns.length, 1);
+export function getHabitMonthStats(checkIns: HabitCheckIn[], habit: Habit) {
+  const today = startOfToday();
+  const started = startOfDay(parseISO(habit.createdAt));
+  const streaks = calculateStreaks(checkIns, habit, today);
+  const monthStart = startOfMonth(today);
+  const planned =
+    started <= today
+      ? eachDayOfInterval({ start: started, end: today }).filter((date) =>
+          scheduled(habit, date),
+        )
+      : [];
+  const completed = planned.filter((date) =>
+    isCompletedOnDate(checkIns, habit.id, date),
+  );
+  const monthItems = planned.filter((date) => date >= monthStart);
+  const completedMonth = completed.filter((date) => date >= monthStart).length;
 
   return {
     currentStreak: streaks.current,
     bestStreak: streaks.longest,
-    completionRate: Math.round((allCompleted / allTotal) * 100),
+    completionRate: Math.round(
+      (completed.length / Math.max(1, planned.length)) * 100,
+    ),
     monthTotal: completedMonth,
-    monthCompletionRate: Math.round((completedMonth / totalMonth) * 100),
+    monthCompletionRate: Math.round(
+      (completedMonth / Math.max(1, monthItems.length)) * 100,
+    ),
   };
 }
 

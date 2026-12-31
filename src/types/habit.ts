@@ -51,6 +51,8 @@ export interface Habit {
   icon: string;
   color: HabitColorToken;
   frequency: HabitFrequency;
+  weekdays?: number[]; // ISO weekdays, Monday = 1. Omitted for daily habits.
+  times?: string[];
   status: HabitStatus;
   goal: HabitGoal;
   createdAt: string;
@@ -70,6 +72,8 @@ export interface CreateHabitInput {
   icon: string;
   color: HabitColorToken;
   frequency: HabitFrequency;
+  weekdays?: number[]; // ISO weekdays, Monday = 1. Omitted for daily habits.
+  times?: string[];
   goal: {
     target: number;
     period: HabitGoalPeriod;

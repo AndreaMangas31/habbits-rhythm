@@ -2,6 +2,8 @@
 
 import { MantineProvider, createTheme } from "@mantine/core";
 import type { MantineColorsTuple } from "@mantine/core";
+import { ModalStoreProvider } from "@/stores/modalStore";
+import { ModalManager } from "./ModalManager";
 
 const primaryPalette: MantineColorsTuple = [
   "#f2f0ff",
@@ -86,7 +88,10 @@ export function Providers({ children }: ProvidersProps) {
       defaultColorScheme="light"
       forceColorScheme="light"
     >
-      {children}
+      <ModalStoreProvider>
+        {children}
+        <ModalManager />
+      </ModalStoreProvider>
     </MantineProvider>
   );
 }

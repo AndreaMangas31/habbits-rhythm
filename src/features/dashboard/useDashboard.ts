@@ -45,7 +45,9 @@ export function useDashboard() {
 
   const refresh = useCallback(async () => {
     try {
-      const summary = await fetchJSON<DashboardSummary>(routes.DASHBOARD.SUMMARY);
+      const summary = await fetchJSON<DashboardSummary>(
+        routes.DASHBOARD.SUMMARY,
+      );
       setData(summary);
       setError(null);
     } catch (err) {
@@ -57,10 +59,13 @@ export function useDashboard() {
 
   const toggleToday = useCallback(async (habitId: string) => {
     setPendingId(habitId);
+    setError(null);
 
     try {
       await fetchJSON(routes.HABITS.CHECK_IN(habitId));
-      const summary = await fetchJSON<DashboardSummary>(routes.DASHBOARD.SUMMARY);
+      const summary = await fetchJSON<DashboardSummary>(
+        routes.DASHBOARD.SUMMARY,
+      );
       setData(summary);
     } catch (err) {
       setError(

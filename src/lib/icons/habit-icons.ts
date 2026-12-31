@@ -5,6 +5,11 @@ import {
   IconHeart,
   IconMoon,
   IconRun,
+  IconPlant2,
+  IconMusic,
+  IconBrush,
+  IconWalk,
+  IconBarbell,
   IconSalad,
   IconSchool,
   IconWriting,
@@ -14,6 +19,11 @@ import type { ComponentType } from "react";
 
 export const HABIT_ICON_MAP: Record<string, ComponentType<IconProps>> = {
   IconRun,
+  IconPlant2,
+  IconMusic,
+  IconBrush,
+  IconWalk,
+  IconBarbell,
   IconBook,
   IconBrain,
   IconBottle,

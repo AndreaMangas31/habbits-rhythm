@@ -8,7 +8,7 @@ import {
   readCheckIns,
   readDashboardSummary,
   readHabitDetail,
-  resetMockStore,
+  finishOnboarding,
   toggleCheckInInStore,
 } from "@/lib/mock/store";
 import type { CreateHabitInput } from "@/types/habit";
@@ -22,10 +22,7 @@ type ResolveOptions = {
  * Answers API routes while there is no backend.
  * Feature `mock.ts` files only hold data; mutations live in the store.
  */
-export function resolveMock(
-  route: ApiRoute,
-  options: ResolveOptions,
-): unknown {
+export function resolveMock(route: ApiRoute, options: ResolveOptions): unknown {
   const { json, searchParams } = options;
   const { method, path } = route;
 
@@ -36,7 +33,10 @@ export function resolveMock(
     return readDashboardSummary();
   }
 
-  if (method === routes.HABITS.LIST.method && path === routes.HABITS.LIST.path) {
+  if (
+    method === routes.HABITS.LIST.method &&
+    path === routes.HABITS.LIST.path
+  ) {
     return readActiveHabits();
   }
 
@@ -65,8 +65,9 @@ export function resolveMock(
     method === routes.ONBOARDING.COMPLETE.method &&
     path === routes.ONBOARDING.COMPLETE.path
   ) {
-    resetMockStore();
-    return { ok: true };
+    if (!Array.isArray(json) || !json.every((id) => typeof id === "string"))
+      throw new Error("Selección no válida");
+    return finishOnboarding(json);
   }
 
   if (method === routes.DEMO.RESET.method && path === routes.DEMO.RESET.path) {

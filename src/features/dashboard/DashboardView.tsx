@@ -1,154 +1,90 @@
 "use client";
+import {
+  primaryActionClass,
+  routineGridClass,
+  routinePageClass,
+} from "@/components/ui/routineStyles";
 
 import Link from "next/link";
-import { IconArrowRight } from "@tabler/icons-react";
-import { HabitCard } from "@/components/habit";
-import {
-  ConsistencyHeatmap,
-  ProgressRing,
-  TrendChart,
-} from "@/components/charts";
-import { Button, Card, Skeleton } from "@/components/ui";
-import { useDashboard } from "@/features/dashboard/useDashboard";
-import { cn } from "@/lib/utils/cn";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
+import { IconPlus, IconSunFilled } from "@tabler/icons-react";
+import { Skeleton } from "@/components/ui";
+import { useDashboard } from "./useDashboard";
+import { DaySummary } from "./DaySummary";
+import { TodayHabits } from "./TodayHabits";
+import { UpcomingHabits } from "./UpcomingHabits";
+import { ActivityPanel } from "./ActivityPanel";
+import { ConsistencyPanel } from "./ConsistencyPanel";
+import { GoalsPanel } from "./GoalsPanel";
 
 export function DashboardView() {
-  const { data, loading, error, toggleToday, pendingId } = useDashboard();
+  const { data, loading, error, toggleToday, pendingId, refresh } =
+    useDashboard();
 
   if (loading && !data) {
     return (
-      <div className="space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-        <Skeleton className="h-44 rounded-3xl" />
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Skeleton className="h-72 rounded-3xl" />
-          <Skeleton className="h-72 rounded-3xl" />
-        </div>
+      <div
+        className={routinePageClass}
+        role="status"
+        aria-label="Cargando tu rutina"
+      >
+        <Skeleton className="h-48 rounded-3xl" />
+        <Skeleton className="h-96 mt-6 rounded-3xl" />
       </div>
     );
   }
-
-  if (error || !data) {
+  if (!data) {
     return (
-      <div className="px-4 py-10 text-center sm:px-6">
-        <p className="text-muted">{error ?? "Sin datos disponibles"}</p>
+      <div className={routinePageClass}>
+        <p role="alert">{error}</p>
+        <button className={primaryActionClass} onClick={refresh}>
+          Reintentar
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 px-4 py-5 sm:px-6 lg:px-8">
-      <section className="overflow-hidden rounded-3xl bg-linear-to-br from-[#6d5ff3] via-[#7c6ef8] to-[#5b8def] p-6 text-white shadow-card sm:p-7">
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-          <div className="max-w-md text-center sm:text-left">
-            <h2 className="text-2xl font-semibold sm:text-3xl">
-              Sigue así, vas increíble
-            </h2>
-            <p className="mt-2 text-sm text-white/85 sm:text-base">
-              {data.weeklyProgress}% de tu objetivo semanal · {data.weeklyCompleted}/
-              {data.weeklyTarget} check-ins
-            </p>
-            <Button
-              variant="ghost"
-              className="mt-5 h-10 rounded-xl bg-white/15 text-white hover:bg-white/25"
-              onClick={() => {
-                document
-                  .getElementById("today-habits")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              Ver progreso
-              <IconArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
-          <ProgressRing value={data.weeklyProgress} label="esta semana" />
+    <main className={routinePageClass}>
+      <header className="flex flex-wrap items-center justify-between gap-3 mb-5 md:mb-7">
+        <div>
+          <h1 className="mb-1 text-[clamp(1.7rem,2.4vw,2.25rem)] font-bold leading-tight tracking-tight">
+            Hola{" "}
+            <IconSunFilled
+              className="inline text-[#ffb744] align-[-.12em]"
+              size="1em"
+              aria-hidden
+            />
+          </h1>
+          <p className="text-muted first-letter:uppercase">
+            {format(new Date(), "EEEE, d 'de' MMMM", { locale: es })}
+          </p>
         </div>
-      </section>
-
-      <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
-        <Card
-          id="today-habits"
-          padding="lg"
-          className="border border-foreground/5 shadow-card"
-        >
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h3 className="text-lg font-semibold">Hábitos de hoy</h3>
-            <Link
-              href="/habits"
-              className="text-sm font-medium text-primary hover:underline"
-            >
-              Ver todos
-            </Link>
-          </div>
-          <div
-            className={cn(
-              "space-y-3",
-              data.todayHabits.length > 8 && "max-h-[28rem] overflow-y-auto pr-1",
-            )}
-          >
-            {data.todayHabits.map((item) => (
-              <HabitCard
-                key={item.habit.id}
-                habit={item.habit}
-                completedToday={item.completedToday}
-                streak={item.streak}
-                href={`/habits/${item.habit.id}`}
-                onToggle={() => {
-                  if (pendingId !== item.habit.id) {
-                    void toggleToday(item.habit.id);
-                  }
-                }}
-                className={pendingId === item.habit.id ? "opacity-70" : undefined}
-              />
-            ))}
-          </div>
-        </Card>
-
-        <div className="space-y-5">
-          <Card padding="lg" className="border border-foreground/5 shadow-card">
-            <h3 className="mb-4 text-lg font-semibold">Constancia</h3>
-            <p className="mb-3 text-sm text-muted">Últimos 30 días</p>
-            <ConsistencyHeatmap days={data.heatmap} />
-          </Card>
-
-          <Card padding="lg" className="border border-foreground/5 shadow-card">
-            <h3 className="mb-1 text-lg font-semibold">Tendencia</h3>
-            <p className="mb-3 text-sm text-muted">Completado diario · 30 días</p>
-            <TrendChart data={data.trend} />
-          </Card>
+        <Link href="/habits/new" className={primaryActionClass}>
+          <IconPlus size={21} /> Nuevo hábito
+        </Link>
+      </header>
+      <DaySummary
+        done={data.todayHabits.filter((item) => item.completedToday).length}
+        total={data.todayHabits.length}
+      />
+      <div className={routineGridClass}>
+        <div className="min-w-0 space-y-5">
+          <TodayHabits
+            items={data.todayHabits}
+            pendingId={pendingId}
+            error={error}
+            onToggle={(id) => void toggleToday(id)}
+          />
+          <UpcomingHabits habits={data.upcomingHabits ?? []} />
+        </div>
+        <div className="min-w-0 space-y-5">
+          <ActivityPanel trend={data.trend} />
+          <ConsistencyPanel heatmap={data.heatmap} />
+          <GoalsPanel goals={data.goals} />
         </div>
       </div>
-
-      <Card padding="lg" className="border border-foreground/5 shadow-card">
-        <h3 className="mb-4 text-lg font-semibold">Objetivos activos</h3>
-        <div className="grid gap-4 md:grid-cols-2">
-          {data.goals.map((goal) => {
-            const percent = Math.min(
-              100,
-              Math.round((goal.completed / Math.max(goal.target, 1)) * 100),
-            );
-
-            return (
-              <div
-                key={goal.id}
-                className="rounded-2xl border border-foreground/6 bg-surface-hover/60 p-4"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <p className="font-medium text-foreground">{goal.title}</p>
-                  <span className="font-stat text-sm text-muted">
-                    {goal.completed}/{goal.target}
-                  </span>
-                </div>
-                <div className="mt-3 h-2 overflow-hidden rounded-full bg-foreground/8">
-                  <div
-                    className="h-full rounded-full bg-primary transition-all"
-                    style={{ width: `${percent}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </Card>
-    </div>
+    </main>
   );
 }

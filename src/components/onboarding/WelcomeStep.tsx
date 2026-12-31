@@ -1,43 +1,38 @@
 "use client";
-
-import { IconArrowRight, IconLeaf } from "@tabler/icons-react";
+import Image from "next/image";
 import { Button } from "@/components/ui";
-import { Background } from "../ui/Backgound";
+import { onboardingCopyMock as copy } from "@/features/onboarding/mock";
 
-type WelcomeStepProps = {
-  onStart: () => void;
-};
-
-export function WelcomeStep({ onStart }: WelcomeStepProps) {
+export function WelcomeStep({ onStart }: { onStart: () => void }) {
   return (
-    <section className="relative flex min-h-dvh flex-col items-center overflow-hidden px-4 py-4 sm:px-6">
-      <Background />
-      <div className="z-1 flex w-full items-center justify-start gap-2 text-sm font-semibold text-foreground/85">
-        <IconLeaf className="h-4 w-4 text-primary" stroke={2} />
-        <span>Flowhabit</span>
-      </div>
-      <div className="z-1 flex h-max max-w-xl flex-1 flex-col items-center justify-center gap-4 bg-transparent text-center">
-        <img
-          src="/plant.png"
-          alt="Ilustración de bienvenida"
-          className="w-40"
-        />
-        <h1 className="text-3xl font-bold text-foreground sm:text-5xl">
-          <span className="block">Pequeños hábitos,</span>
-          <span className="block text-primary">grandes cambios.</span>
-        </h1>
-        <p className="text-base text-muted sm:text-lg">
-          Construye tu rutina ideal y conviértela en progreso visible cada día.
-        </p>
-
-        <Button
-          size="lg"
-          className="h-12 min-w-44 rounded-2xl px-6 text-base"
-          onClick={onStart}
-        >
-          Empezar
-          <IconArrowRight className="ml-2 h-4 w-4" stroke={2.2} />
-        </Button>
+    <section className="mx-auto flex max-w-xl flex-col items-center text-center">
+      <Image
+        src="/plant.png"
+        alt=""
+        priority
+        sizes="212px"
+        width={527}
+        height={681}
+        className="w-[clamp(132px,22vh,212px)] mb-3"
+      />
+      <h1 className="text-[clamp(2rem,4.6vw,3.55rem)] tracking-[-.048em] font-bold leading-[1.07]">
+        <span className="block">{copy.welcomeTitle[0]}</span>
+        <span className="block text-primary">{copy.welcomeTitle[1]}</span>
+      </h1>
+      <p className="mt-5 max-w-[410px] px-3 text-base leading-relaxed text-[#606079] sm:text-lg">
+        {copy.welcomeSubtitle}
+      </p>
+      <Button
+        size="lg"
+        className="mt-8 h-[52px] w-[216px] rounded-2xl text-base font-semibold shadow-[0_8px_24px_#6454ee35]"
+        onClick={onStart}
+      >
+        Empezar
+      </Button>
+      <div className="mt-8 flex gap-2" aria-hidden="true">
+        <span className="w-6 h-2 rounded-full bg-primary" />
+        <span className="size-2 rounded-full bg-primary/20" />
+        <span className="size-2 rounded-full bg-primary/20" />
       </div>
     </section>
   );

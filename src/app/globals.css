@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@import "../components/ui/background.css";
 @config "../../tailwind.config.ts";
 
 :root {
-  --background: #f5f4fb;
+  --background: #f7f7fc;
   --surface: #ffffff;
   --surface-hover: #f8f7ff;
   --foreground: #1a1a2e;
@@ -24,7 +25,7 @@
 
   --radius-card: 16px;
 
-  --color-background: 245 244 251;
+  --color-background: 247 247 252;
   --color-surface: 255 255 255;
   --color-surface-hover: 248 247 255;
   --color-foreground: 26 26 46;

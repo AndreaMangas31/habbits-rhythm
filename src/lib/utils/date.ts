@@ -1,13 +1,15 @@
 import {
+  eachDayOfInterval,
+  startOfDay,
   endOfMonth,
   endOfWeek,
   format,
   parseISO,
   startOfMonth,
-  startOfToday,
   startOfWeek,
 } from "date-fns";
-import type { HabitCheckIn } from "@/types/habit";
+import type { Habit, HabitCheckIn } from "@/types/habit";
+import { scheduled } from "@/features/habits/routine";
 
 export type StreakSummary = {
   current: number;
@@ -30,45 +32,36 @@ export function formatDayLabel(
   return format(date, pattern);
 }
 
-export function calculateStreaks(checkIns: HabitCheckIn[]): StreakSummary {
-  const daily = [...checkIns]
-    .sort((a, b) => (a.date > b.date ? 1 : -1))
-    .map((item) => ({
-      date: item.date,
-      completed: item.status === "completed",
-    }));
+/** Consecutive scheduled days, not consecutive stored records. */
+export function calculateStreaks(
+  checkIns: HabitCheckIn[],
+  habit: Habit,
+  referenceDate = new Date(),
+): StreakSummary {
+  const today = startOfDay(referenceDate);
+  const started = startOfDay(parseISO(habit.createdAt));
+  if (started > today) return { current: 0, longest: 0 };
 
-  let longest = 0;
-  let currentRun = 0;
-
-  daily.forEach((day) => {
-    if (!day.completed) {
-      currentRun = 0;
-      return;
-    }
-
-    currentRun += 1;
-    longest = Math.max(longest, currentRun);
-  });
-
-  const todayKey = format(startOfToday(), "yyyy-MM-dd");
+  const completed = new Set(
+    checkIns
+      .filter(
+        (item) => item.habitId === habit.id && item.status === "completed",
+      )
+      .map((item) => item.date),
+  );
   let current = 0;
-
-  for (let index = daily.length - 1; index >= 0; index -= 1) {
-    const day = daily[index]!;
-
-    // Today's incomplete check-in shouldn't break an active streak yet.
-    if (day.date === todayKey && !day.completed) {
-      continue;
+  let longest = 0;
+  for (const date of eachDayOfInterval({ start: started, end: today })) {
+    if (!scheduled(habit, date)) continue;
+    const key = format(date, "yyyy-MM-dd");
+    if (completed.has(key)) {
+      current += 1;
+      longest = Math.max(longest, current);
+    } else if (date.getTime() !== today.getTime()) {
+      // A scheduled day in the past with no completion breaks the streak.
+      current = 0;
     }
-
-    if (!day.completed) {
-      break;
-    }
-
-    current += 1;
   }
-
   return { current, longest };
 }
 

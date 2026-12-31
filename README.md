@@ -1,62 +1,81 @@
 # Flowhabit
 
-Tracker de hábitos pensado como proyecto de portfolio: onboarding, rachas, calendario e insights, con una arquitectura de front lista para enchufar un backend. El nombre del repo es `habbits-rhythm`; el de la app en la UI es **Flowhabit**.
+A habit tracker portfolio project focused on building routines, tracking progress, and understanding consistency over time. The repository is named `habbits-rhythm`; the app is called **Flowhabit**.
 
-Hoy no hay servidor: las llamadas pasan por un cliente `fetchJSON` que, por defecto, resuelve todo con un store mock en `localStorage`.
+There is currently no backend. The `fetchJSON` client resolves API requests through a mock store backed by `localStorage` by default, keeping the frontend ready for a future backend integration.
 
-## Qué hace
+## Features
 
-- Onboarding (bienvenida, elección de hábitos y confirmación) o salto al dashboard si ya está completado.
-- Dashboard: hábitos de hoy, anillo de progreso semanal, heatmap de constancia, tendencia de 30 días y objetivos activos. Puedes marcar el check-in del día.
-- Listado de hábitos, alta de uno nuevo y ficha de un hábito (detalle, rachas, notas).
-- Páginas de calendario, objetivos, insights, estadísticas y ajustes.
-- En Ajustes puedes **reiniciar el demo**: borra el onboarding y vuelve a generar el historial local.
+- Three-step onboarding: welcome, habit selection, and confirmation. Returning users go straight to the dashboard.
+- Dashboard with today's scheduled habits, daily progress, 7- and 30-day activity views, a consistency heatmap, and monthly goals. Habits can be marked or unmarked as completed.
+- Habit creation with a custom name, icon, color, frequency, optional times, and a daily goal.
+- Habit list and detail pages with streaks, notes, and statistics.
+- Calendar, goals, insights, statistics, and settings.
+- A **reset demo** option in Settings that clears onboarding and local records so users can start over.
 
-La interfaz está en español. Los datos se guardan en el navegador con las claves `flowhabit:habits`, `flowhabit:checkins`, `flowhabit:notes` y `flowhabit:initialized`.
+The interface is currently in Spanish. Data is stored locally in the browser using the keys `flowhabit:habits`, `flowhabit:checkins`, `flowhabit:notes`, and `flowhabit:initialized`.
 
-## Stack
+## Tech stack
 
 - Next.js 16.2.10 (App Router), React 19.2.4, TypeScript
-- Tailwind CSS 4, Mantine 9 (`@mantine/core`, `@mantine/dates`, `@mantine/hooks`)
+- Tailwind CSS 4 and Mantine 9 (`@mantine/core`, `@mantine/dates`, `@mantine/hooks`)
 - Recharts 3, Framer Motion, date-fns, Geist, Tabler Icons, clsx
 
-Scripts en `package.json`: `dev`, `build`, `start`, `lint`.
+Available scripts in `package.json`: `dev`, `build`, `start`, and `lint`.
 
-## Cómo ejecutarlo en local
+## Getting started
 
 ```bash
 npm install
 npm run dev
 ```
 
-También valen `yarn dev`, `pnpm dev` o `bun dev`. Abre [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Yarn, pnpm, and Bun are also supported.
 
-### Variable de entorno
+### Environment variables
 
-| Variable | Para qué |
-| --- | --- |
-| `NEXT_PUBLIC_USE_MOCK` | El mock está activo salvo que valga exactamente `false`. En ese caso `fetchJSON` llama de verdad a las rutas `/api/...` definidas en `src/shared/routes.ts`. En el repo no hay implementación de esas rutas de servidor. |
+| Variable               | Description                                                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_USE_MOCK` | Mock mode is enabled unless this is set to exactly `false`. When disabled, `fetchJSON` sends requests to the `/api/...` routes defined in `src/shared/routes.ts`. Those server routes are not implemented yet. |
 
-No hace falta ningún `.env` para el modo demo.
+No `.env` file is required for demo mode.
 
-## Estructura
+## Project structure
 
 ```
 habbits-rhythm/
 ├── src/app/
-│   ├── page.tsx                 # redirige a /onboarding o /dashboard
+│   ├── page.tsx                 # Redirects to /onboarding or /dashboard
 │   ├── (onboarding)/onboarding/
-│   └── (app)/                   # dashboard, habits, calendar, goals, insights, stats, settings
-├── src/features/                # dashboard, habits, habit-detail, onboarding (+ hooks y mocks)
-├── src/components/              # habit, calendar, charts, layout, onboarding, ui
+│   └── (app)/                   # Dashboard, habits, calendar, goals, insights, stats, settings
+├── src/features/                # Domain-specific views, components, hooks, and mocks
+├── src/components/              # Shared habit, calendar, chart, layout, onboarding, and UI components
 ├── src/lib/
-│   ├── http/                    # fetchJSON y resolve-mock
-│   ├── mock/store.ts            # mutaciones del demo
-│   └── storage/                 # localStorage
-├── src/shared/routes.ts         # catálogo de endpoints
+│   ├── http/                    # fetchJSON client and mock resolver
+│   ├── mock/store.ts            # Local demo state and mutations
+│   └── storage/                 # localStorage access
+├── src/shared/routes.ts         # API endpoint definitions
 └── package.json
 ```
 
-## Estado
+## Component organization
 
-Frontend de portfolio con datos mock y persistencia local. El layout todavía tiene un TODO para una página `not-found` cuando los flujos principales estén cerrados. El README que había era la plantilla de `create-next-app`.
+- `features/dashboard/DashboardView.tsx` composes `DaySummary`, `TodayHabits`, `UpcomingHabits`, `ActivityPanel`, `ConsistencyPanel`, and `GoalsPanel`.
+- `components/habit/HabitCard.tsx` is shared by the dashboard and habit list, with an optional check-in control.
+- `features/habits/NewHabitView.tsx` owns the form state and coordinates the form fields and preview.
+- `stores/modalStore.tsx` controls open modal IDs; `components/layout/ModalManager.tsx` renders the active dialog once inside the root providers. Feature-specific modal components own their actions.
+- Tailwind utilities handle layout and styling. The onboarding background retains its original decorative CSS animations.
+
+Scheduled times are informational; each habit is checked off once its daily goal is met. Unscheduled days do not count against progress or streaks.
+
+## Domain tests
+
+```bash
+npx --yes tsx@4.23.18 --test tests/routine.test.ts
+```
+
+The tests cover scheduled days, streaks, validation, statistics, and local persistence without adding runtime dependencies.
+
+## Current status
+
+Flowhabit is a frontend-only portfolio project with local persistence. New routines start without fabricated history. Real accounts, scheduled notifications, analytics, and A/B testing are not implemented yet.
