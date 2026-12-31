@@ -20,7 +20,7 @@ export function RoutineIdentity({ habit }: { habit: CreateHabitInput }) {
       </span>
       <div className="min-w-0">
         <div className="font-semibold tracking-tight break-words">
-          {habit.name || "Tu hábito"}
+          {habit.name || "Your habit"}
         </div>
         <div className="text-sm text-muted mt-0.5">
           {times && (
@@ -29,7 +29,7 @@ export function RoutineIdentity({ habit }: { habit: CreateHabitInput }) {
               {times}
             </span>
           )}
-          {times && goal === "1 vez" ? "" : goal}
+          {times && goal === "1 time" ? "" : goal}
         </div>
       </div>
     </>

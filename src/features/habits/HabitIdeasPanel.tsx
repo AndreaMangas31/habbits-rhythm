@@ -11,7 +11,7 @@ export function HabitIdeasPanel({
 }) {
   return (
     <section className={routinePanelClass}>
-      <h2 className={panelTitleClass}>Ideas para empezar</h2>
+      <h2 className={panelTitleClass}>Ideas to get started</h2>
       <div className="mt-4 flex flex-wrap gap-2">
         {habitsMock.map((item) => {
           const Icon = item.icon;

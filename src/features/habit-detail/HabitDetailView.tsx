@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
-import { es } from "date-fns/locale";
+import { enGB } from "date-fns/locale";
 import { IconArrowLeft, IconCheck, IconFlame } from "@tabler/icons-react";
 import { useState } from "react";
 import { MonthCalendar } from "@/components/calendar";
@@ -19,12 +19,12 @@ type HabitDetailViewProps = {
   habitId: string;
 };
 
-type MobileTab = "resumen" | "estadisticas" | "notas";
+type MobileTab = "overview" | "stats" | "notes";
 
 export function HabitDetailView({ habitId }: HabitDetailViewProps) {
   const { data, loading, error, checkIn, saveNote, toggling, savingNote } =
     useHabitDetail(habitId);
-  const [tab, setTab] = useState<MobileTab>("resumen");
+  const [tab, setTab] = useState<MobileTab>("overview");
   const [noteDraft, setNoteDraft] = useState("");
 
   if (loading && !data) {
@@ -39,9 +39,9 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
   if (error || !data) {
     return (
       <div className="px-4 py-10 text-center">
-        <p className="text-muted">{error ?? "Hábito no encontrado"}</p>
+        <p className="text-muted">{error ?? "Habit not found"}</p>
         <Link href="/dashboard" className="mt-4 inline-block text-primary">
-          Volver al dashboard
+          Back to dashboard
         </Link>
       </div>
     );
@@ -59,10 +59,10 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
   const statsGrid = (
     <div className="grid grid-cols-2 gap-3">
       {[
-        { label: "Racha actual", value: stats.currentStreak },
-        { label: "Mejor racha", value: stats.bestStreak },
-        { label: "Días completados", value: `${stats.completionRate}%` },
-        { label: "Total (este mes)", value: stats.monthTotal },
+        { label: "Current streak", value: stats.currentStreak },
+        { label: "Best streak", value: stats.bestStreak },
+        { label: "Completion rate", value: `${stats.completionRate}%` },
+        { label: "Total this month", value: stats.monthTotal },
       ].map((item) => (
         <Card
           key={item.label}
@@ -79,26 +79,26 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
 
   const calendarBlock = (
     <Card padding="lg" className="border border-foreground/5 shadow-card">
-      <h3 className="mb-4 text-lg font-semibold">Calendario</h3>
+      <h3 className="mb-4 text-lg font-semibold">Calendar</h3>
       <MonthCalendar checkIns={checkIns} />
     </Card>
   );
 
   const evolutionBlock = (
     <Card padding="lg" className="border border-foreground/5 shadow-card">
-      <h3 className="mb-1 text-lg font-semibold">Evolución</h3>
-      <p className="mb-3 text-sm text-muted">Últimos 30 días</p>
+      <h3 className="mb-1 text-lg font-semibold">Progress</h3>
+      <p className="mb-3 text-sm text-muted">Last 30 days</p>
       <TrendChart data={trend} />
     </Card>
   );
 
   const notesBlock = (
     <Card padding="lg" className="border border-foreground/5 shadow-card">
-      <h3 className="mb-4 text-lg font-semibold">Notas</h3>
+      <h3 className="mb-4 text-lg font-semibold">Notes</h3>
       <textarea
         value={noteDraft}
         onChange={(event) => setNoteDraft(event.target.value)}
-        placeholder="Escribe una reflexión sobre este hábito..."
+        placeholder="Write a reflection on this habit..."
         className="min-h-24 w-full rounded-2xl border border-foreground/10 bg-surface px-4 py-3 text-sm outline-none ring-primary/30 placeholder:text-muted focus:ring-2"
       />
       <Button
@@ -108,12 +108,12 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
           void handleSaveNote();
         }}
       >
-        {savingNote ? "Guardando..." : "Guardar"}
+        {savingNote ? "Saving..." : "Save"}
       </Button>
 
       <ul className="mt-5 space-y-3">
         {notes.length === 0 ? (
-          <li className="text-sm text-muted">Aún no hay notas.</li>
+          <li className="text-sm text-muted">No notes yet.</li>
         ) : (
           notes.map((note) => (
             <li
@@ -121,7 +121,7 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
               className="rounded-2xl border border-foreground/6 bg-surface-hover/50 px-4 py-3"
             >
               <p className="text-xs font-medium text-muted">
-                {format(parseISO(note.date), "d MMM yyyy", { locale: es })}
+                {format(parseISO(note.date), "d MMM yyyy", { locale: enGB })}
               </p>
               <p className="mt-1 text-sm text-foreground">{note.content}</p>
             </li>
@@ -137,7 +137,7 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
         <div className="flex min-w-0 items-start gap-3">
           <Link
             href="/dashboard"
-            aria-label="Volver"
+            aria-label="Back"
             className="mt-1 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-foreground/8 bg-surface text-muted hover:text-foreground"
           >
             <IconArrowLeft className="h-4 w-4" />
@@ -169,7 +169,7 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
             <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-warning">
               <IconFlame className="h-4 w-4" />
               <span className="font-stat">
-                {stats.currentStreak} días de racha
+                {stats.currentStreak} day streak
               </span>
             </p>
           </div>
@@ -185,11 +185,11 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
           }}
         >
           {!scheduledToday ? (
-            "No programado hoy"
+            "Not scheduled today"
           ) : completedToday ? (
             <>
               <IconCheck className="mr-2 h-4 w-4" />
-              Completado
+              Completed
             </>
           ) : (
             "Check-in"
@@ -200,9 +200,9 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
       <div className="mb-4 flex gap-2 md:hidden">
         {(
           [
-            ["resumen", "Resumen"],
-            ["estadisticas", "Estadísticas"],
-            ["notas", "Notas"],
+            ["overview", "Overview"],
+            ["stats", "Stats"],
+            ["notes", "Notes"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -233,14 +233,14 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
       </div>
 
       <div className="space-y-5 md:hidden">
-        {tab === "resumen" ? calendarBlock : null}
-        {tab === "estadisticas" ? (
+        {tab === "overview" ? calendarBlock : null}
+        {tab === "stats" ? (
           <>
             {statsGrid}
             {evolutionBlock}
           </>
         ) : null}
-        {tab === "notas" ? notesBlock : null}
+        {tab === "notes" ? notesBlock : null}
       </div>
     </div>
   );

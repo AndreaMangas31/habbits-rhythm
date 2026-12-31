@@ -7,7 +7,7 @@ export function UpcomingHabits({ habits }: { habits: Habit[] }) {
   if (!habits.length) return null;
   return (
     <section className={routinePanelClass}>
-      <h2 className={panelTitleClass}>Otros días</h2>
+      <h2 className={panelTitleClass}>Other days</h2>
       <div className="divide-y divide-foreground/5">
         {habits.map((habit) => (
           <HabitCard key={habit.id} habit={habit} />

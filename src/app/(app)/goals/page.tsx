@@ -19,9 +19,9 @@ export default function GoalsPage() {
   return (
     <div className="space-y-5 px-4 py-5 sm:px-6 lg:px-8">
       <div>
-        <h2 className="text-xl font-semibold">Objetivos</h2>
+        <h2 className="text-xl font-semibold">Goals</h2>
         <p className="text-sm text-muted">
-          Metas mensuales derivadas de tus hábitos activos.
+          Monthly goals based on your active habits.
         </p>
       </div>
 
@@ -53,7 +53,7 @@ export default function GoalsPage() {
                     style={{ width: `${percent}%` }}
                   />
                 </div>
-                <p className="mt-2 text-xs text-muted">{percent}% completado</p>
+                <p className="mt-2 text-xs text-muted">{percent}% complete</p>
               </Card>
             );
           })}

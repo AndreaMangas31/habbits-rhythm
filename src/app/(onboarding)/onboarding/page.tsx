@@ -35,7 +35,7 @@ export default function OnboardingPage() {
       router.replace("/dashboard");
     } catch {
       setError(
-        "No se pudo guardar tu rutina. Comprueba el almacenamiento del navegador y vuelve a intentarlo.",
+        "We couldn't save your routine. Check your browser storage and try again.",
       );
       setFinishing(false);
     }
@@ -51,7 +51,7 @@ export default function OnboardingPage() {
         Flowhabit
       </header>
       <p className="sr-only" aria-live="polite">
-        Paso {step} de 3
+        Step {step} of 3
       </p>
       <div className="relative my-auto w-full px-3 py-6 sm:px-7 sm:pb-14">
         <AnimatePresence

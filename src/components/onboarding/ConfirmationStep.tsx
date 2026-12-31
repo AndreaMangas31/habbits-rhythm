@@ -25,11 +25,11 @@ export function ConfirmationStep({
       <header className="my-6 text-center">
         <h1 className="text-2xl sm:text-[1.9rem] font-bold leading-tight tracking-[-.035em]">
           {habits.length === 1
-            ? "¡Genial! Este es tu hábito"
-            : "¡Genial! Estos son tus hábitos"}
+            ? "Great! Here's your habit"
+            : "Great! Here are your habits"}
         </h1>
         <p className="text-[#62627c] mt-2">
-          Podrás añadir más desde el dashboard.
+          You can add more from your dashboard.
         </p>
       </header>
       <ul className="space-y-2.5">
@@ -70,14 +70,14 @@ export function ConfirmationStep({
         onClick={onFinish}
         disabled={isFinishing}
       >
-        {isFinishing ? "Guardando…" : "Ir a mi dashboard ✨"}
+        {isFinishing ? "Saving…" : "Go to my dashboard ✨"}
       </button>
       <button
         className="mx-auto mt-3 block px-3 py-2 text-sm font-medium text-muted hover:text-primary"
         onClick={onBack}
         disabled={isFinishing}
       >
-        Cambiar selección
+        Change selection
       </button>
     </section>
   );

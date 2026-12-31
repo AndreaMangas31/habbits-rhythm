@@ -1,14 +1,14 @@
 /** Seed notes shown on habit detail before the user writes their own. */
 export const habitNotesMock = [
-  "Hoy me sentí con más energía al completar este hábito.",
-  "Fue más fácil de lo esperado. Voy a mantener el mismo horario.",
-  "Hubo distracciones, pero igual lo completé.",
-  "Pequeño avance, gran constancia.",
+  "I felt more energised after completing this habit today.",
+  "It was easier than expected. I'll keep the same schedule.",
+  "There were distractions, but I still completed it.",
+  "Small steps, steady progress.",
 ] as const;
 
 export const habitDetailCopyMock = {
-  notesPlaceholder: "Escribe una reflexión sobre este hábito...",
-  emptyNotes: "Aún no hay notas.",
+  notesPlaceholder: "Write a reflection on this habit...",
+  emptyNotes: "No notes yet.",
   checkInLabel: "Check-in",
-  completedLabel: "Completado",
+  completedLabel: "Completed",
 };
