@@ -46,7 +46,7 @@ export default function StatsPage() {
         </Card>
         <Card className="border border-foreground/5 text-center">
           <p className="font-stat text-3xl font-bold text-warning">
-            {data.todayHabits.length}
+            {data.todayHabits.length + (data.upcomingHabits?.length ?? 0)}
           </p>
           <p className="mt-1 text-sm text-muted">Hábitos activos</p>
         </Card>

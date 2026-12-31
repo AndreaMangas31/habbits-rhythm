@@ -1,112 +1,94 @@
 "use client";
-
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { IconPlant2 } from "@tabler/icons-react";
 import {
   ConfirmationStep,
   HabitSelectionStep,
   WelcomeStep,
 } from "@/components/onboarding";
+import { Background } from "@/components/ui/Backgound";
 import { useOnboarding } from "@/features/onboarding";
-
-const stepTransition = {
-  stiffness: 210,
-  damping: 26,
-  mass: 0.9,
-};
-
-const stepLabels = {
-  1: "Paso 1 de 3",
-  2: "Paso 2 de 3",
-  3: "Paso 3 de 3",
-} as const;
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const [isFinishing, setIsFinishing] = useState(false);
+  const reduce = useReducedMotion();
+  const [isFinishing, setFinishing] = useState(false);
+  const [error, setError] = useState("");
   const {
     step,
+    start,
     selectedHabitIds,
     selectedHabits,
-    isSelectionEmpty,
     goToStep,
     toggleHabit,
     completeOnboarding,
   } = useOnboarding();
 
-  const liveRegionText = useMemo(() => stepLabels[step], [step]);
-
-  async function handleFinish() {
-    setIsFinishing(true);
-    await completeOnboarding();
-    await new Promise((resolve) => {
-      setTimeout(resolve, 260);
-    });
-    router.push("/dashboard");
+  async function finish() {
+    if (isFinishing) return;
+    setFinishing(true);
+    setError("");
+    try {
+      await completeOnboarding();
+      router.replace("/dashboard");
+    } catch {
+      setError(
+        "No se pudo guardar tu rutina. Comprueba el almacenamiento del navegador y vuelve a intentarlo.",
+      );
+      setFinishing(false);
+    }
   }
 
   return (
-    <main className="relative min-h-dvh bg-background text-foreground">
-      <p className="sr-only" aria-live="polite" aria-atomic="true">
-        {liveRegionText}
+    <main className="flow-intro relative isolate flex min-h-dvh flex-col overflow-x-clip text-foreground [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-primary">
+      <Background />
+      <header className="relative flex items-center gap-2 px-5 pt-5 sm:px-9 sm:pt-7 text-xl font-bold tracking-[-.045em]">
+        <span className="grid size-9 place-items-center rounded-xl bg-primary text-white">
+          <IconPlant2 size={24} />
+        </span>
+        Flowhabit
+      </header>
+      <p className="sr-only" aria-live="polite">
+        Paso {step} de 3
       </p>
-
-      <motion.div
-        initial={false}
-        animate={{ opacity: isFinishing ? 0 : 1 }}
-        transition={{ duration: 0.24, ease: "easeOut" }}
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          {step === 1 ? (
-            <motion.div
-              key="step-1"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={stepTransition}
-            >
-              <WelcomeStep onStart={() => goToStep(2)} />
-            </motion.div>
-          ) : null}
-
-          {step === 2 ? (
-            <motion.div
-              key="step-2"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={stepTransition}
-            >
+      <div className="relative my-auto w-full px-3 py-6 sm:px-7 sm:pb-14">
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          onExitComplete={() =>
+            window.scrollTo({ top: 0, behavior: "instant" })
+          }
+        >
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.16 }}
+          >
+            {step === 1 && <WelcomeStep onStart={start} />}
+            {step === 2 && (
               <HabitSelectionStep
                 selectedHabitIds={selectedHabitIds}
                 onToggleHabit={toggleHabit}
-                onContinue={() => {
-                  if (!isSelectionEmpty) {
-                    goToStep(3);
-                  }
-                }}
+                onContinue={() => goToStep(3)}
+                onBack={() => goToStep(1)}
               />
-            </motion.div>
-          ) : null}
-
-          {step === 3 ? (
-            <motion.div
-              key="step-3"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={stepTransition}
-            >
+            )}
+            {step === 3 && (
               <ConfirmationStep
                 habits={selectedHabits}
-                onFinish={handleFinish}
+                onBack={() => goToStep(2)}
+                onFinish={finish}
                 isFinishing={isFinishing}
+                error={error}
               />
-            </motion.div>
-          ) : null}
+            )}
+          </motion.div>
         </AnimatePresence>
-      </motion.div>
+      </div>
     </main>
   );
 }

@@ -1,11 +1,11 @@
 import type { AppUser } from "@/types/user";
 
 export const userMock: AppUser = {
-  id: "user-alba",
-  firstName: "Alba",
-  lastName: "García",
-  email: "alba@flowhabit.app",
-  avatarInitials: "AG",
+  id: "user-local-demo",
+  firstName: "Demo",
+  lastName: "local",
+  email: "",
+  avatarInitials: "FL",
 };
 
 export const onboardingCopyMock = {

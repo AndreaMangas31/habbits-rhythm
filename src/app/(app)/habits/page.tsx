@@ -34,18 +34,26 @@ export default function HabitsPage() {
           padding="lg"
           className="space-y-3 border border-foreground/5 shadow-card"
         >
-          {items.map((item) => (
-            <HabitCard
-              key={item.habit.id}
-              habit={item.habit}
-              streak={item.streak}
-              completedToday={item.completedToday}
-              href={`/habits/${item.habit.id}`}
-              onToggle={() => {
-                void toggleToday(item.habit.id);
-              }}
-            />
-          ))}
+          {items.map((item) =>
+            item.scheduledToday ? (
+              <HabitCard
+                key={item.habit.id}
+                habit={item.habit}
+                streak={item.streak}
+                checkable
+                completedToday={item.completedToday}
+                onToggle={() => {
+                  void toggleToday(item.habit.id);
+                }}
+              />
+            ) : (
+              <HabitCard
+                key={item.habit.id}
+                habit={item.habit}
+                streak={item.streak}
+              />
+            ),
+          )}
         </Card>
       )}
     </div>

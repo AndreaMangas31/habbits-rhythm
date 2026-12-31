@@ -1,89 +1,83 @@
 "use client";
 
 import Link from "next/link";
-import { IconFlame } from "@tabler/icons-react";
-import { HabitIcon } from "@/components/habit/HabitIcon";
-import { StatusIcon } from "@/components/habit/StatusIcon";
-import { HABIT_COLOR_STYLES } from "@/components/onboarding/color-map";
+import { IconCheck, IconFlameFilled } from "@tabler/icons-react";
+import { RoutineIdentity } from "./RoutineIdentity";
+import { scheduleLabel, everyDay } from "@/features/habits/routine";
 import { cn } from "@/lib/utils/cn";
 import type { Habit } from "@/types/habit";
 
 type HabitCardProps = {
   habit: Habit;
-  completedToday: boolean;
-  streak: number;
-  onToggle?: () => void;
-  href?: string;
+  streak?: number;
   className?: string;
-};
+} & (
+  | {
+      checkable: true;
+      completedToday: boolean;
+      onToggle: () => void;
+      disabled?: boolean;
+      pending?: boolean;
+    }
+  | { checkable?: false }
+);
 
-export function HabitCard({
-  habit,
-  completedToday,
-  streak,
-  onToggle,
-  href,
-  className,
-}: HabitCardProps) {
-  const color = HABIT_COLOR_STYLES[habit.color];
-
-  const identity = (
-    <>
-      <span
-        className={cn(
-          "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
-          color.tintBg,
-        )}
-      >
-        <HabitIcon name={habit.icon} className={cn("h-5 w-5", color.icon)} />
-      </span>
-      <div className="min-w-0">
-        <p className="truncate font-semibold text-foreground">{habit.name}</p>
-        <p className="mt-0.5 flex items-center gap-1 text-xs text-muted">
-          <IconFlame className="h-3.5 w-3.5 text-warning" stroke={2} />
-          <span className="font-stat">{streak} días</span>
-        </p>
-      </div>
-    </>
-  );
+/** A habit in a list; check-in controls are present only for scheduled habits. */
+export function HabitCard(props: HabitCardProps) {
+  const { habit, streak = 0, className } = props;
 
   return (
     <div
       className={cn(
-        "flex w-full items-center justify-between gap-3 rounded-2xl border border-foreground/6 bg-surface px-4 py-3 transition-shadow hover:shadow-md",
+        "flex min-h-[74px] items-center gap-2.5 py-3.5 md:min-h-20 xl:gap-4",
         className,
       )}
     >
-      {href ? (
-        <Link href={href} className="flex min-w-0 flex-1 items-center gap-3">
-          {identity}
-        </Link>
-      ) : (
-        <div className="flex min-w-0 flex-1 items-center gap-3">{identity}</div>
-      )}
-
-      <div className="flex items-center gap-2">
+      <Link
+        href={`/habits/${habit.id}`}
+        className="flex min-w-0 flex-1 items-center gap-2.5 break-words hover:text-primary md:gap-3.5"
+      >
+        <RoutineIdentity habit={habit} />
+      </Link>
+      {streak > 0 && (
         <span
-          className={cn(
-            "hidden text-xs font-medium sm:inline",
-            completedToday ? "text-success" : "text-muted",
-          )}
+          className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-muted sm:text-sm"
+          title="Racha actual en días programados"
         >
-          {completedToday ? "Completado" : "Pendiente"}
+          <IconFlameFilled size={17} color="#f5913b" />
+          {streak}{" "}
+          <span className="hidden sm:inline">
+            {streak === 1 ? "día" : "días"}
+          </span>
         </span>
+      )}
+      {props.checkable ? (
         <button
           type="button"
+          className="group grid size-11 shrink-0 place-items-center rounded-full disabled:opacity-60"
+          aria-pressed={props.completedToday}
           aria-label={
-            completedToday
-              ? `Marcar ${habit.name} como pendiente`
-              : `Completar ${habit.name}`
+            (props.completedToday ? "Desmarcar " : "Completar ") + habit.name
           }
-          onClick={() => onToggle?.()}
-          className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          disabled={props.disabled || props.pending}
+          aria-busy={props.pending || undefined}
+          onClick={props.onToggle}
         >
-          <StatusIcon status={completedToday ? "completed" : "pending"} />
+          <span
+            className={cn(
+              "grid size-7 place-items-center rounded-full border-2 border-foreground/15 text-white group-hover:border-primary",
+              props.completedToday && "border-primary bg-primary",
+              props.pending && "animate-pulse motion-reduce:animate-none",
+            )}
+          >
+            {props.completedToday && <IconCheck size={19} stroke={3} />}
+          </span>
         </button>
-      </div>
+      ) : (
+        <span className="max-w-[35%] shrink-0 text-right text-xs text-muted sm:text-sm">
+          {scheduleLabel(habit.weekdays ?? everyDay)}
+        </span>
+      )}
     </div>
   );
 }

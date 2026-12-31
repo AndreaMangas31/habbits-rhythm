@@ -31,15 +31,15 @@ function createHabitGoal(
   createdAt: string,
   index: number,
 ): HabitGoal {
-  const targets = [8, 1, 45, 20, 1, 10, 7, 10, 5];
+  const targets = [45, 20, 10, 8, 7, 1, 10, 30, 5];
   const units = [
+    "min",
+    "páginas",
+    "min",
     "vasos",
-    "sesion",
-    "min",
-    "paginas",
-    "sesion",
-    "min",
     "horas",
+    "sesión",
+    "min",
     "min",
     "min",
   ];
@@ -55,9 +55,14 @@ function createHabitGoal(
   };
 }
 
-function buildHabits(): Habit[] {
-  const createdAt = formatISO(subDays(startOfToday(), HISTORY_DAYS));
-
+export function buildPresetHabits(
+  createdAt = new Date().toISOString(),
+): Habit[] {
+  const times: Record<string, string[]> = {
+    sport: ["08:00"],
+    read: ["21:00"],
+    meditation: ["07:30"],
+  };
   return habitsMock.map((suggestion, index) => {
     const habitId = suggestion.id;
 
@@ -68,6 +73,7 @@ function buildHabits(): Habit[] {
       icon: suggestion.iconName,
       color: suggestion.color,
       frequency: "daily",
+      times: times[habitId],
       status: "active",
       goal: createHabitGoal(habitId, createdAt, index),
       createdAt,
@@ -147,7 +153,9 @@ function buildCheckIns(habits: Habit[]): HabitCheckIn[] {
 }
 
 export function generateSeedState(): HabitSeedState {
-  const habits = buildHabits();
+  const habits = buildPresetHabits(
+    formatISO(subDays(startOfToday(), HISTORY_DAYS)),
+  );
   const checkIns = buildCheckIns(habits);
 
   return {

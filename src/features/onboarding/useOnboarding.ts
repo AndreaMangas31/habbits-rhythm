@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { fetchJSON } from "@/lib/http/fetch-json";
 import { ONBOARDING_STORAGE_KEYS } from "@/lib/mock/store";
 import { habitsMock } from "@/features/habits/mock";
-import { setStorageItem } from "@/lib/storage";
+import { getStorageItem } from "@/lib/storage";
 import { routes } from "@/shared/routes";
 
 export { ONBOARDING_STORAGE_KEYS };
@@ -40,14 +40,25 @@ export function useOnboarding() {
     );
   }
 
+  function start() {
+    const saved = getStorageItem<string[]>(
+      ONBOARDING_STORAGE_KEYS.selectedHabitIds,
+      [],
+    );
+    setSelectedHabitIds(
+      habitsMock
+        .filter((item) => saved.includes(item.id))
+        .map((item) => item.id),
+    );
+    goToStep(2);
+  }
+
   async function completeOnboarding() {
-    const now = new Date().toISOString();
-    setStorageItem(ONBOARDING_STORAGE_KEYS.selectedHabitIds, selectedHabitIds);
-    setStorageItem(ONBOARDING_STORAGE_KEYS.completedAt, now);
-    await fetchJSON(routes.ONBOARDING.COMPLETE);
+    await fetchJSON(routes.ONBOARDING.COMPLETE, { json: selectedHabitIds });
   }
 
   return {
+    start,
     step,
     selectedHabitIds,
     selectedHabits,

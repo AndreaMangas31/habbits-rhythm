@@ -1,11 +1,13 @@
 "use client";
 
-import "./background.css";
 import { IconSparkles } from "@tabler/icons-react";
 
 export function Background() {
   return (
-    <div className="absolute z-0 h-full w-full ">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {/* Fondo */}
       <div className="absolute inset-0 bg-linear-to-br from-[#FBF8FF] via-[#F7F4FF] to-[#FAFCFF]" />
 

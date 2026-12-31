@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { fetchJSON } from "@/lib/http/fetch-json";
 import { routes } from "@/shared/routes";
 import { calculateStreaks } from "@/lib/utils/date";
+import { scheduled } from "./routine";
 import { isCompletedOnDate } from "@/lib/utils/habit-stats";
 import type { CreateHabitInput, Habit, HabitCheckIn } from "@/types/habit";
 
@@ -11,17 +12,22 @@ export type HabitListItem = {
   habit: Habit;
   streak: number;
   completedToday: boolean;
+  scheduledToday: boolean;
 };
 
-function toListItems(habits: Habit[], checkIns: HabitCheckIn[]): HabitListItem[] {
+function toListItems(
+  habits: Habit[],
+  checkIns: HabitCheckIn[],
+): HabitListItem[] {
   const today = new Date();
 
   return habits.map((habit) => {
     const habitCheckIns = checkIns.filter((item) => item.habitId === habit.id);
     return {
       habit,
-      streak: calculateStreaks(habitCheckIns).current,
+      streak: calculateStreaks(habitCheckIns, habit, today).current,
       completedToday: isCompletedOnDate(checkIns, habit.id, today),
+      scheduledToday: scheduled(habit, today),
     };
   });
 }
@@ -74,7 +80,9 @@ export function useHabits() {
       setError(null);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "No se pudieron cargar los hábitos",
+        err instanceof Error
+          ? err.message
+          : "No se pudieron cargar los hábitos",
       );
     }
   }, []);

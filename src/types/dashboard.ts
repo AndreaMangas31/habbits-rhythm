@@ -30,6 +30,7 @@ export interface DashboardSummary {
   weeklyCompleted: number;
   weeklyTarget: number;
   todayHabits: TodayHabitItem[];
+  upcomingHabits?: Habit[];
   heatmap: HeatmapDay[];
   trend: TrendPoint[];
   goals: ActiveGoalProgress[];

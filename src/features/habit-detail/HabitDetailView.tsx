@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { format, parseISO } from "date-fns";
 import { es } from "date-fns/locale";
-import {
-  IconArrowLeft,
-  IconCheck,
-  IconFlame,
-} from "@tabler/icons-react";
+import { IconArrowLeft, IconCheck, IconFlame } from "@tabler/icons-react";
 import { useState } from "react";
 import { MonthCalendar } from "@/components/calendar";
 import { TrendChart } from "@/components/charts";
@@ -15,6 +11,7 @@ import { Button, Card, Skeleton } from "@/components/ui";
 import { HABIT_COLOR_STYLES } from "@/components/onboarding/color-map";
 import { HabitIcon } from "@/components/habit";
 import { useHabitDetail } from "@/features/habit-detail/useHabitDetail";
+import { scheduleLabel, scheduled, everyDay } from "@/features/habits/routine";
 import { categoryFromHabit } from "@/lib/utils/habit-stats";
 import { cn } from "@/lib/utils/cn";
 
@@ -52,6 +49,7 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
 
   const { habit, stats, checkIns, notes, trend, completedToday } = data;
   const color = HABIT_COLOR_STYLES[habit.color];
+  const scheduledToday = scheduled(habit, new Date());
 
   async function handleSaveNote() {
     await saveNote(noteDraft);
@@ -152,18 +150,27 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
                   color.tintBg,
                 )}
               >
-                <HabitIcon name={habit.icon} className={cn("h-5 w-5", color.icon)} />
+                <HabitIcon
+                  name={habit.icon}
+                  className={cn("h-5 w-5", color.icon)}
+                />
               </span>
               <div>
                 <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
                   {habit.name}
                 </h1>
-                <p className="text-sm text-muted">{categoryFromHabit(habit)}</p>
+                <p className="text-sm text-muted">
+                  {categoryFromHabit(habit)} ·{" "}
+                  {scheduleLabel(habit.weekdays ?? everyDay)}
+                  {habit.times?.length ? " · " + habit.times.join(", ") : ""}
+                </p>
               </div>
             </div>
             <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-warning">
               <IconFlame className="h-4 w-4" />
-              <span className="font-stat">{stats.currentStreak} días de racha</span>
+              <span className="font-stat">
+                {stats.currentStreak} días de racha
+              </span>
             </p>
           </div>
         </div>
@@ -172,12 +179,14 @@ export function HabitDetailView({ habitId }: HabitDetailViewProps) {
           size="lg"
           className="rounded-2xl"
           variant={completedToday ? "success" : "primary"}
-          disabled={toggling}
+          disabled={toggling || !scheduledToday}
           onClick={() => {
             void checkIn();
           }}
         >
-          {completedToday ? (
+          {!scheduledToday ? (
+            "No programado hoy"
+          ) : completedToday ? (
             <>
               <IconCheck className="mr-2 h-4 w-4" />
               Completado

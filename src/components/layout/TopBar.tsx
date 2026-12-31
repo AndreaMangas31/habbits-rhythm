@@ -2,10 +2,7 @@
 
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import {
-  IconBell,
-  IconSearch,
-} from "@tabler/icons-react";
+import { IconBell, IconSearch } from "@tabler/icons-react";
 import { userMock } from "@/features/onboarding/mock";
 
 type TopBarProps = {
@@ -19,7 +16,7 @@ export function TopBar({ title }: TopBarProps) {
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/6 bg-background/80 px-4 py-4 backdrop-blur sm:px-6 lg:px-8">
       <div>
         <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
-          {title ?? `Hola, ${userMock.firstName} 👋`}
+          {title ?? "Flowhabit"}
         </h1>
         <p className="mt-0.5 text-sm capitalize text-muted">{todayLabel}</p>
       </div>

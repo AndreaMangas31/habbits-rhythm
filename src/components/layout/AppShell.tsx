@@ -15,7 +15,7 @@ export function AppShell({ children, title }: AppShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const hideTopBar =
-    pathname.startsWith("/habits/") && pathname !== "/habits/new";
+    pathname.startsWith("/habits/") || pathname === "/dashboard";
 
   return (
     <div className="flex min-h-dvh bg-background text-foreground">
@@ -26,7 +26,7 @@ export function AppShell({ children, title }: AppShellProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         {!hideTopBar ? <TopBar title={title} /> : null}
         <div className="flex-1 pb-24 md:pb-6">{children}</div>
-        <BottomNav />
+        {pathname !== "/habits/new" && <BottomNav />}
       </div>
     </div>
   );
