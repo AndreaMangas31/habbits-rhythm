@@ -2,24 +2,21 @@
 import { primaryActionClass } from "@/components/ui/routineStyles";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { userMock } from "@/features/onboarding/mock";
 import { Button, Card } from "@/components/ui";
 import { fetchJSON } from "@/lib/http/fetch-json";
 import { routes } from "@/shared/routes";
+import { ResetDemoModal } from "@/features/settings/ResetDemoModal";
 
 export default function SettingsPage() {
   const router = useRouter();
+  const [resetOpened, setResetOpened] = useState(false);
 
   async function handleResetDemo() {
-    if (
-      !window.confirm(
-        "¿Borrar todos los hábitos, registros y notas de este navegador?",
-      )
-    )
-      return;
     await fetchJSON(routes.DEMO.RESET);
-    router.push("/onboarding");
+    router.replace("/onboarding");
   }
 
   return (
@@ -71,13 +68,16 @@ export default function SettingsPage() {
         <Button
           variant="warning"
           className="rounded-xl"
-          onClick={() => {
-            void handleResetDemo();
-          }}
+          onClick={() => setResetOpened(true)}
         >
           Reiniciar demo
         </Button>
       </Card>
+      <ResetDemoModal
+        opened={resetOpened}
+        onClose={() => setResetOpened(false)}
+        onConfirm={handleResetDemo}
+      />
     </div>
   );
 }
